@@ -1,20 +1,33 @@
 @import "tailwindcss";
 
 @theme {
+    --color-primary: hsl(var(--primary));
     --color-bg: hsl(var(--bg));
     --color-fg: hsl(var(--fg));
+    --color-border: hsl(var(--border));
 }
 
 @layer base {
     :root {
+        --primary: 250 65% 5%;
         --bg: 210 40% 98%;
         --fg: 20 40% 11%;
+        --border: 217 33% 50%;
     }
 
     .dark {
+        --primary: 250 65% 100%;
         --bg: 210 40% 11%;
         --fg: 210 40% 98%;
+        --border: 217 33% 80%;
+    }
 
+    * {
+        @apply border-border;
+    }
+
+    html {
+        @apply scroll-smooth
     }
 
     body {
