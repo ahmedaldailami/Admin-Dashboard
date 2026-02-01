@@ -1,29 +1,76 @@
 @import "tailwindcss";
 
 @theme {
+    /* Primary Colors - Emerald & Gold Luxury */
+    --color-emerold: hsl(var(--emerold));
+    --color-emerold-light: hsl(var(--emerold-light));
+    --color-gold: hsl(var(--gold));
+    --color-gold-light: hsl(var(--gold-light));
+    --color-amber: hsl(var(--amber));
+    --color-cream: hsl(var(--cream));
+    --color-coral: hsl(var(--coral));
+    --color-slate: hsl(var(--slate));
+
+
+
+    /* Glass Colors */
+    --glass-bg: hsla(var(--bg));
+    --glass-border: hsla(var(--border));
+    --glass-shadow: hsla(var(--shadow));
+    --glass-hover: hsla(var(--hover));
+
+
+    /* --color-border: hsl(var(--border)); */
     --color-primary: hsl(var(--primary));
-    --color-bg: hsl(var(--bg));
-    --color-fg: hsl(var(--fg));
-    --color-border: hsl(var(--border));
+    --color-bg: var(--bg-dark);
+    /* --color-fg: hsl(var(--fg)); */
 }
 
 @layer base {
     :root {
+        --emerold: 161, 94%, 30%;
+        --emerald-light: 158, 64%, 52%;
+        --gold: 31, 53%, 64%;
+        --gold-light: 34, 61%, 77%;
+        --amber: 26, 90%, 37%;
+        --cream: 36, 93%, 94%;
+
+        /* Accent Colors */
+        --coral: 13, 68%, 63%;
+        --slate: 215, 19%, 35%;
+
+
+        /* Glass Colors - Light */
+        --bg: 0, 0%, 100%, 0.6;
+        --border: 0, 0%, 0%, 0.1;
+        --shadow: 0, 0%, 0%, 0.1;
+        --hover: 0, 0%, 100%, 0.8;
+
+
+        --bg-dark: #f5f5f0;
+
         --primary: 250 65% 5%;
-        --bg: 210 40% 98%;
         --fg: 20 40% 11%;
-        --border: 217 33% 50%;
     }
 
     .dark {
+
+        /* Glass Colors dark */
+        --bg: 0, 100%, 100%, 0.051;
+        --border: 0, 0%, 100%, 0.1;
+        --shadow: 0, 0%, 0%, 0.3;
+        --hover: 0, 0%, 100%, 0.08;
+
+
+        --bg-dark: #0a0f0d;
+
         --primary: 250 65% 100%;
         --bg: 210 40% 11%;
         --fg: 210 40% 98%;
-        --border: 217 33% 80%;
     }
 
     * {
-        @apply border-border;
+        @apply border-border m-0 p-0 box-border;
     }
 
     html {
@@ -31,7 +78,7 @@
     }
 
     body {
-        @apply bg-bg text-fg
+        @apply bg-[var(--bg-dark)] text-fg
     }
 }
 
