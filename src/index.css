@@ -1,76 +1,91 @@
 @import "tailwindcss";
 
 @theme {
-    /* Primary Colors - Emerald & Gold Luxury */
-    --color-emerold: hsl(var(--emerold));
-    --color-emerold-light: hsl(var(--emerold-light));
-    --color-gold: hsl(var(--gold));
-    --color-gold-light: hsl(var(--gold-light));
-    --color-amber: hsl(var(--amber));
-    --color-cream: hsl(var(--cream));
-    --color-coral: hsl(var(--coral));
-    --color-slate: hsl(var(--slate));
 
 
-
-    /* Glass Colors */
-    --glass-bg: hsla(var(--bg));
-    /* --glass-border: hsla(var(--border)); */
-
-    --glass-shadow: hsla(var(--shadow));
-    --glass-hover: hsla(var(--hover));
-
-
-    --color-border: hsl(var(--border));
     --color-primary: hsl(var(--primary));
-    --color-bg: hsl(var(--dark));
-    --color-fg: hsl(var(--fg));
+    --color-primary-light: hsl(var(--primary-light));
+
+    --color-secondary: hsl(var(--secondary));
+    --color-secondary-light: hsl(var(--secondary-light));
+
+
+    --color-border: hsla(var(--border));
+    --color-background: hsla(var(--background));
+    --color-hover: hsla(var(--hover));
+
+    /* --color-foreground: hsl(var(--foreground)); */
+
+    /* Text */
+    --text-color: hsl(var(--text));
+    --text-secondary: hsla(var(--text-alt));
+    --text-muted: hsla(var(--muted));
+
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+
 }
 
 @layer base {
     :root {
-        --emerold: 161, 94%, 30%;
-        --emerald-light: 158, 64%, 52%;
-        --gold: 31, 53%, 64%;
-        --gold-light: 34, 61%, 77%;
-        --amber: 26, 90%, 37%;
-        --cream: 36, 93%, 94%;
 
-        /* Accent Colors */
-        --coral: 13, 68%, 63%;
-        --slate: 215, 19%, 35%;
+        --primary: 161, 94%, 30%;
+        --primary-light: 158, 64%, 52%;
+
+        --secondary: 31, 53%, 64%;
+        --secondary-light: 34, 61%, 77%;
+
+
+        /* Background - Light */
+        --bg-dark: #f5f5f0;
+        --bg-gradient-1: #e8f5e9;
+        --bg-gradient-2: #f1f8e9;
+        --bg-gradient-3: #fefefe;
 
 
         /* Glass Colors - Light */
-        --bg: 0, 0%, 100%, 0.6;
+        --background: 0, 0%, 100%, 0.6;
         --border: 0, 0%, 0%, 0.1;
-        --shadow: 0, 0%, 0%, 0.1;
         --hover: 0, 0%, 100%, 0.8;
 
-        /*           bg color      */
-        --dark: 60, 20%, 95%;
+        /* Text */
+        --text: 0, 0%, 10%;
+        --text-alt: 0, 0%, 10%, 0.7;
+        --muted: 0, 0%, 10%, 0.5;
 
-        --primary: 250 65% 5%;
-        /*           bg color      */
-        --fg: 20 40% 11%;
     }
+
 
     .dark {
 
+        --primary: 161, 94%, 30%;
+        --primary-light: 158, 64%, 52%;
+
+        --secondary: 31, 53%, 64%;
+        --secondary-light: 34, 61%, 77%;
+
+
+        /* Background - Deep Forest */
+        --bg-dark: #0a0f0d;
+        --bg-gradient-1: #0d1a14;
+        --bg-gradient-2: #132419;
+        --bg-gradient-3: #1a2e23;
+
+
+
         /* Glass Colors dark */
-        --bg: 0, 100%, 100%, 0.051;
+        --background: 0, 100%, 100%, 0.051;
         --border: 0, 0%, 100%, 0.1;
-        --shadow: 0, 0%, 0%, 0.3;
         --hover: 0, 0%, 100%, 0.08;
 
-        /*           bg color      */
-        --dark: 156, 20%, 5%;
+        /* Text */
+        --text: 60, 5%, 96%;
+        --text-alt: 60, 5%, 96%, 0.7;
+        --muted: 60, 5%, 96%, 0.4;
 
-
-
-        --primary: 250 65% 100%;
-        --bg: 210 40% 11%;
-        --fg: 210 40% 98%;
     }
 
     * {
@@ -82,11 +97,8 @@
     }
 
     body {
-        background: var(--color-bg);
-        @apply text-fg
-    }
-    .coolBG {
-
+        @apply text-primary;
+        background: var(--bg-dark);
     }
 }
 

@@ -5,7 +5,9 @@ function App() {
   return (
     <div className="container ">
       <ThemeToggle />
-      <h1 className="text-3xl bg-emerald border-4 text text-praimary bg-bg font-bold underline card-hover">Stay Safe!  </h1>
+      <h1 className="text-3xl bg-emerald-light border-4 text text-praimary bg-bg font-bold underline card-hover">Stay Safe!  </h1>
+
+      <p className="bg-background"> Lorem ipsum dolor sit, amet consectetur adipisicing elit. Unde odio illum repellendus eius doloribus illo nihil, voluptas esse voluptate officiis vel, dolore veritatis optio! Delectus culpa vitae praesentium. Culpa, consequatur.</p>
     </div>
   )
 }
