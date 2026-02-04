@@ -17,9 +17,9 @@
     /* --color-foreground: hsl(var(--foreground)); */
 
     /* Text */
-    --primary-text: hsl(var(--text));
-    --secondary-text: hsla(var(--text-alt));
-    --text-muted: hsla(var(--muted));
+    --color-text: hsl(var(--text));
+    --color-alt-text: hsla(var(--text-alt));
+    --color-muted: hsla(var(--muted));
 
 
     /* Transitions */
@@ -97,7 +97,7 @@
     }
 
     body {
-        @apply text-[var(--primary-text)] bg-[var(--bg-dark)] min-h-dvh overflow-x-hidden;
+        @apply text-[var(--color-text)] bg-[var(--bg-dark)] min-h-dvh overflow-x-hidden;
         font-family: 'Outfit', sans-serif;
         line-height: 1.6;
     }
@@ -129,13 +129,12 @@
 }
 
 
-@utility text-glow {
-    @apply relative;
-    text-shadow: 0 0 10px rgba(167, 139, 250, 0.5);
+@utility glassy {
+    @apply bg-background backdrop-blur-xl border;
 }
 
-@utility card-hover {
-    @apply transition-transform duration-500 hover:scale-[1.02] hover:shadow-lg;
+@utility item-hover {
+    @apply bg-hover text-text;
 }
 
 
