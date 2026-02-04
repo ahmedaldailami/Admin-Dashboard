@@ -3,7 +3,17 @@ import { ThemeToggle } from "./components/ThemeToggle"
 function App() {
 
   return (
-    <div className="container ">
+    <div className="container h-[2000px]">
+
+      {/* <!-- Animated Background --> */}
+      <div class="background"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+
+
+
+
       <ThemeToggle />
       <h1 className="text-3xl bg-emerald-light border-4 text text-praimary bg-bg font-bold underline card-hover">Stay Safe!  </h1>
 
