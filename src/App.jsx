@@ -1,10 +1,11 @@
 import { Sidebar } from "./components/Sidebar"
 import { ThemeToggle } from "./components/ThemeToggle"
+import { Dashboard } from "./pages/Dashboard"
 
 function App() {
 
   return (
-    <div className="container h-[2000px]">
+    <div className=" h-[2000px]">
 
       {/* <!-- Animated Background --> */}
       <div className="background"></div>
@@ -14,8 +15,12 @@ function App() {
 
 
 
-      <ThemeToggle />
+      {/* <ThemeToggle /> */}
       <Sidebar />
+
+      <section className="ml-70 p-7 min-h-dvh ">
+        <Dashboard />
+      </section>
 
     </div>
   )

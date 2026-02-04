@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ThemeToggle } from "./ThemeToggle";
 
 
 export const Sidebar = () => {
@@ -122,7 +123,7 @@ export const Sidebar = () => {
                     </div>
                 </div >
                 {/*  end Sidebar User Profile  */}
-
+                <ThemeToggle />
             </aside >
             {/*  Mobile Menu Toggle */}
             <button className="mobile-menu-toggle flex items-center justify-center fixed bottom-6 right-6 size-14 rounded-2xl cursor-pointer z-[100] bg-amber-600 lg:hidden " style={{ boxShadow: "0 8px 32px rgba(5, 150, 105, 0.3)" }} onClick={() => { setTuggle(!tuggle) }}>
