@@ -268,3 +268,53 @@
         transform: translate(20px, 10px) scale(1.02);
     }
 }
+
+
+
+
+
+/* 3D Tilt Effect */
+
+
+.glass-card {
+    background: var(--color-background);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+.glass-card:hover {
+    background: var(--color-hover);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow:
+        0 25px 50px -12px hsla(0, 0%, 0%, 0.1),
+        0 0 40px rgba(52, 211, 153, 0.1);
+}
+
+.glass-card-3d {
+    transition: transform 0.4s cubic-bezier(0.03, 0.98, 0.52, 0.99);
+}
+
+.glass-card-3d:hover {
+    transform: rotateX(5deg) rotateY(-5deg) translateZ(10px);
+}
+.stat-card {
+    position: relative;
+}

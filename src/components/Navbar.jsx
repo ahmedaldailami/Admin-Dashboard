@@ -5,7 +5,7 @@ export const Navbar = () => {
         <>
             {/*  Top Navbar  */}
             <nav className="navbar flex items-center justify-between gap-5 mb-7">
-                <h1 className="page-title text-3xl font-semibold">Dashboard Overview</h1>
+                <h1 className="page-title text-2xl font-semibold">Dashboard Overview</h1>
                 <div className="navbar-right flex items-center gap-4">
 
                     {/*         search-box       */}
@@ -14,7 +14,7 @@ export const Navbar = () => {
                             <circle cx="11" cy="11" r="8" />
                             <line x1="21" y1="21" x2="16.65" y2="16.65" />
                         </svg>
-                        <input type="text" className="search-input w-3xs py-3 px-12 glassy rounded-xl text-text text-sm duration-75 placeholder:text-muted focus:outline-0 focus:border-primary-light " placeholder="Search anything..." />
+                        <input type="text" className="search-input w-3x py-3 px-12 glassy rounded-xl text-text text-sm duration-75 placeholder:text-muted focus:outline-0 focus:border-primary-light " placeholder="Search anything..." />
                     </div>
 
 
@@ -23,7 +23,7 @@ export const Navbar = () => {
                             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
                             <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                         </svg>
-                        <span className="notification-dot"></span>
+                        <span className="notification-dot absolute top-2.5 right-2.5 size-2 bg-amber-950 rounded-full "></span>
                     </button>
                     <ThemeToggle />
                 </div>
