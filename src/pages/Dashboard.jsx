@@ -46,7 +46,7 @@ export const Dashboard = () => {
             {/*  Top Navbar  */}
             <Navbar />
 
-            <section className="stats-grid grid grid-cols-4 gap-6 mb-7">
+            <section className="stats-grid grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-7">
 
                 {stats.map((e) => {
                     return (
@@ -54,6 +54,175 @@ export const Dashboard = () => {
                     )
                 })}
             </section>
+
+
+            <section className="content-grid grid grid-cols-[2fr_1fr] gap-6 mb-[30px]">
+                {/* <!-- Chart Card --> */}
+                <div className="glass-card min-h-96">
+                    <div className="card-header">
+                        <div>
+                            <h2 className="card-title">Revenue Analytics</h2>
+                            <p className="card-subtitle">Monthly revenue overview</p>
+                        </div>
+                        <div className="card-actions flex gap-2">
+                            <button className="card-btn px-4 py-2 glassy rounded-lg text-alt-text text-[13px] transition hover:bg-hover hover:border-primary-light hover:text-text active">Monthly</button>
+                            <button className="card-btn px-4 py-2 glassy rounded-lg text-alt-text text-[13px] transition hover:bg-hover hover:border-primary-light hover:text-text active">Weekly</button>
+                            <button className="card-btn px-4 py-2 glassy rounded-lg text-alt-text text-[13px] transition hover:bg-hover hover:border-primary-light hover:text-text active">Daily</button>
+                        </div>
+                    </div>
+
+
+                    <div className="chart-wrapper overflow-x-auto -mx-[10px] px-[10px]">
+                        <div className="chart-containe relative flex h-[250px] min-w-[500px]">
+                            <div className="chart-y-axis flex flex-col justify-between py-5 pr-3 text-right font-mono text-[11px] text-muted">
+                                <span className="">$100K</span>
+                                <span>$80K</span>
+                                <span>$60K</span>
+                                <span>$40K</span>
+                                <span>$20K</span>
+                                <span>$0</span>
+                            </div>
+                            <div className="chart-placeholder flex-1 flex items-end justify-between gap-2 py-5 border-l pl-3">
+                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-emerald" style={{ height: "120px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Jan</span></div>
+                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-gold" style={{ height: "160px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Feb</span></div>
+                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-coral" style={{ height: "90px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Mar</span></div>
+                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-teal" style={{ height: "140px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Apr</span></div>
+                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-amber" style={{ height: "180px" }}></div><span className="chart-label text-[11px] text-muted font-medium">May</span></div>
+                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-emerald" style={{ height: "130px" }}></div><span className="chart-label text-[11px] text-muted font-mediuM>">Jun</span></div>
+                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-gold" style={{ height: "170px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Jul</span></div>
+                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-coral" style={{ height: "150px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Aug</span></div>
+                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-teal" style={{ height: "190px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Sep</span></div>
+                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-amber" style={{ height: "140px" }}></div><span className="chart-label text-[11px]  text-muted font-medium">Oct</span></div>
+                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-emerald" style={{ height: "175px" }}></div><span className="chart-label text-[11px text-muted font-medium">Nov</span></div>
+                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-gold" style={{ height: "200px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Dec</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* <!-- Activity Feed --> */}
+                <div className="glass-card activity-card max-h-[380px] flex flex-col">
+                    <div className="card-header">
+                        <div>
+                            <h2 className="card-title">Recent Activity</h2>
+                            <p className="card-subtitle">Latest transactions</p>
+                        </div>
+                    </div>
+
+
+                    <div className="activity-list flex-1 overflow-y-auto -mx-[10px] px-[10px]">
+
+
+                        <div className="activity-item flex items-start gap-[14px] py-[14px] border-b border-glass-border">
+                            <div className="activity-avatar  w-10 h-10 rounded-[10px] flex items-center justify-center font-semibold text-sm shrink-0 bg-amber-400 ">JD</div>
+                            <div className="activity-content">
+                                <p className="activity-text text-sm text-alt-text mb-1"><strong className="text-text font-medium">John Doe</strong> purchased Premium Plan</p>
+                                <span className="activity-time text-xs text-muted">2 minutes ago</span>
+                            </div>
+                        </div>
+
+
+
+
+                        <div className="activity-item">
+                            <div className="activity-avatar  w-10 h-10 rounded-[10px] flex items-center justify-center font-semibold text-sm shrink-0 ">AS</div>
+                            <div className="activity-content">
+                                <p className="activity-text"><strong>Anna Smith</strong> submitted a support ticket</p>
+                                <span className="activity-time">15 minutes ago</span>
+                            </div>
+                        </div>
+                        <div className="activity-item">
+                            {/* <div className="activity-avatar" style="background: linear-gradient(135deg, var(--coral), var(--gold));">MJ</div> */}
+                            <div className="activity-content">
+                                <p className="activity-text"><strong>Mike Johnson</strong> upgraded subscription</p>
+                                <span className="activity-time">1 hour ago</span>
+                            </div>
+                        </div>
+                        <div className="activity-item">
+                            {/* <div className="activity-avatar" style="background: linear-gradient(135deg, var(--success), var(--emerald));">EW</div> */}
+                            <div className="activity-content">
+                                <p className="activity-text"><strong>Emily White</strong> completed onboarding</p>
+                                <span className="activity-time">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div className="activity-item">
+                            {/* <div className="activity-avatar" style="background: linear-gradient(135deg, var(--warning), var(--gold));">RB</div> */}
+                            <div className="activity-content">
+                                <p className="activity-text"><strong>Robert Brown</strong> requested refund</p>
+                                <span className="activity-time">3 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* <!-- Data Table --> */}
+                <div className="glass-card table-card">
+                    <div className="card-header">
+                        <div>
+                            <h2 className="card-title">Recent Transactions</h2>
+                            <p className="card-subtitle">Latest orders and payments</p>
+                        </div>
+                        <div className="card-actions">
+                            <button className="card-btn">View All</button>
+                            <button className="card-btn">Export</button>
+                        </div>
+                    </div>
+                    <div className="table-wrapper">
+                        <table className="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Product</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><div className="table-user"><div className="table-avatar" style={{ background: "linear-gradient(135deg, var(--emerald-light), var(--emerald))" }}>JD</div><div className="table-user-info"><span className="table-user-name">John Doe</span><span className="table-user-email">john@example.com</span></div></div></td>
+                                    <td>Premium Plan</td>
+                                    <td>Jan 15, 2025</td>
+                                    <td><span className="status-badge completed">Completed</span></td>
+                                    <td><span className="table-amount">$299.00</span></td>
+                                </tr>
+                                {/* <tr>
+                                    <td><div className="table-user"><div className="table-avatar" style="background: linear-gradient(135deg, var(--gold), var(--amber));">AS</div><div className="table-user-info"><span className="table-user-name">Anna Smith</span><span className="table-user-email">anna@example.com</span></div></div></td>
+                                    <td>Enterprise License</td>
+                                    <td>Jan 14, 2025</td>
+                                    <td><span className="status-badge processing">Processing</span></td>
+                                    <td><span className="table-amount">$1,499.00</span></td>
+                                </tr>
+                                <tr>
+                                    <td><div className="table-user"><div className="table-avatar" style="background: linear-gradient(135deg, var(--success), var(--emerald));">MJ</div><div className="table-user-info"><span className="table-user-name">Mike Johnson</span><span className="table-user-email">mike@example.com</span></div></div></td>
+                                    <td>Team Bundle</td>
+                                    <td>Jan 13, 2025</td>
+                                    <td><span className="status-badge completed">Completed</span></td>
+                                    <td><span className="table-amount">$599.00</span></td>
+                                </tr>
+                                <tr>
+                                    <td><div className="table-user"><div className="table-avatar" style="background: linear-gradient(135deg, var(--coral), var(--gold));">EW</div><div className="table-user-info"><span className="table-user-name">Emily White</span><span className="table-user-email">emily@example.com</span></div></div></td>
+                                    <td>Starter Plan</td>
+                                    <td>Jan 12, 2025</td>
+                                    <td><span className="status-badge pending">Pending</span></td>
+                                    <td><span className="table-amount">$49.00</span></td>
+                                </tr>
+                                <tr>
+                                    <td><div className="table-user"><div className="table-avatar" style="background: linear-gradient(135deg, var(--emerald), var(--gold));">RB</div><div className="table-user-info"><span className="table-user-name">Robert Brown</span><span className="table-user-email">robert@example.com</span></div></div></td>
+                                    <td>Pro Annual</td>
+                                    <td>Jan 11, 2025</td>
+                                    <td><span className="status-badge completed">Completed</span></td>
+                                    <td><span className="table-amount">$199.00</span></td>
+                                </tr> */}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+
+
         </>
     )
 }

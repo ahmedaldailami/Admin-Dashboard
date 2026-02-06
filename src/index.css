@@ -133,6 +133,18 @@
     @apply bg-background backdrop-blur-xl border;
 }
 
+@utility card-header {
+    @apply flex items-center justify-between mb-6;
+}
+
+@utility card-title {
+    @apply text-[18px] font-semibold;
+}
+
+@utility card-subtitle {
+    @apply text-[13px] text-muted mt-1;
+}
+
 @utility item-hover {
     @apply bg-hover text-text;
 }
@@ -315,6 +327,7 @@
 .glass-card-3d:hover {
     transform: rotateX(5deg) rotateY(-5deg) translateZ(10px);
 }
+
 .stat-card {
     position: relative;
 }
