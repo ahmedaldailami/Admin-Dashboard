@@ -1,3 +1,4 @@
+import { Activity } from "react"
 import { GlassCard3D } from "../components/GlassCard3D"
 import { Navbar } from "../components/Navbar"
 
@@ -37,6 +38,34 @@ export const Dashboard = () => {
                 <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
             </svg>),
         },
+    ]
+
+    const recentActivity = [
+        {
+            user: "John Doe",
+            Activity: "purchased Premium Plan",
+            time: "2 minutes ago",
+        },
+        {
+            user: "Anna Smith",
+            Activity: " submitted a support ticket",
+            time: "15 minutes ago",
+        },
+        {
+            user: "Mike Johnson",
+            Activity: "upgraded subscription",
+            time: "1 hour ago",
+        },
+        {
+            user: "Emily White",
+            Activity: "completed onboarding",
+            time: "2 hours ago",
+        },
+        {
+            user: "Robert Brown",
+            Activity: "requested refund",
+            time: "3 hours ago",
+        }
     ]
 
 
@@ -109,51 +138,23 @@ export const Dashboard = () => {
                         </div>
                     </div>
 
-
                     <div className="activity-list flex-1 overflow-y-auto -mx-[10px] px-[10px]">
+                        {recentActivity.map((e) => {
+                            return (
+                                <div key={e.user} className="activity-item flex items-start gap-[14px] py-[14px] border-b border-glass-border">
+                                    <div className="activity-avatar  w-10 h-10 rounded-[10px] flex items-center justify-center font-semibold text-sm shrink-0 bg-amber-400 ">GH</div>
+                                    <div className="activity-content">
+                                        <p className="activity-text text-sm text-alt-text mb-1"><strong className="text-text font-medium">{e.user}</strong> {e.Activity}</p>
+                                        <span className="activity-time text-xs text-muted">{e.time}</span>
+                                    </div>
+                                </div>
+                            )
+                        })}
 
-
-                        <div className="activity-item flex items-start gap-[14px] py-[14px] border-b border-glass-border">
-                            <div className="activity-avatar  w-10 h-10 rounded-[10px] flex items-center justify-center font-semibold text-sm shrink-0 bg-amber-400 ">JD</div>
-                            <div className="activity-content">
-                                <p className="activity-text text-sm text-alt-text mb-1"><strong className="text-text font-medium">John Doe</strong> purchased Premium Plan</p>
-                                <span className="activity-time text-xs text-muted">2 minutes ago</span>
-                            </div>
-                        </div>
-
-
-
-
-                        <div className="activity-item">
-                            <div className="activity-avatar  w-10 h-10 rounded-[10px] flex items-center justify-center font-semibold text-sm shrink-0 ">AS</div>
-                            <div className="activity-content">
-                                <p className="activity-text"><strong>Anna Smith</strong> submitted a support ticket</p>
-                                <span className="activity-time">15 minutes ago</span>
-                            </div>
-                        </div>
-                        <div className="activity-item">
-                            {/* <div className="activity-avatar" style="background: linear-gradient(135deg, var(--coral), var(--gold));">MJ</div> */}
-                            <div className="activity-content">
-                                <p className="activity-text"><strong>Mike Johnson</strong> upgraded subscription</p>
-                                <span className="activity-time">1 hour ago</span>
-                            </div>
-                        </div>
-                        <div className="activity-item">
-                            {/* <div className="activity-avatar" style="background: linear-gradient(135deg, var(--success), var(--emerald));">EW</div> */}
-                            <div className="activity-content">
-                                <p className="activity-text"><strong>Emily White</strong> completed onboarding</p>
-                                <span className="activity-time">2 hours ago</span>
-                            </div>
-                        </div>
-                        <div className="activity-item">
-                            {/* <div className="activity-avatar" style="background: linear-gradient(135deg, var(--warning), var(--gold));">RB</div> */}
-                            <div className="activity-content">
-                                <p className="activity-text"><strong>Robert Brown</strong> requested refund</p>
-                                <span className="activity-time">3 hours ago</span>
-                            </div>
-                        </div>
                     </div>
                 </div>
+
+
 
                 {/* <!-- Data Table --> */}
                 <div className="glass-card table-card">
