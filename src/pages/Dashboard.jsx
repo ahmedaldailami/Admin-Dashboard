@@ -74,7 +74,7 @@ export const Dashboard = () => {
         <>
             {/*  Top Navbar  */}
             <Navbar />
-
+            {/*     Stats Cards    */}
             <section className="stats-grid grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-7">
 
                 {stats.map((e) => {
@@ -94,9 +94,9 @@ export const Dashboard = () => {
                             <p className="card-subtitle">Monthly revenue overview</p>
                         </div>
                         <div className="card-actions flex gap-2">
-                            <button className="card-btn px-4 py-2 glassy rounded-lg text-alt-text text-[13px] transition hover:bg-hover hover:border-primary-light hover:text-text active">Monthly</button>
-                            <button className="card-btn px-4 py-2 glassy rounded-lg text-alt-text text-[13px] transition hover:bg-hover hover:border-primary-light hover:text-text active">Weekly</button>
-                            <button className="card-btn px-4 py-2 glassy rounded-lg text-alt-text text-[13px] transition hover:bg-hover hover:border-primary-light hover:text-text active">Daily</button>
+                            <button className="card-btn">Monthly</button>
+                            <button className="card-btn">Weekly</button>
+                            <button className="card-btn">Daily</button>
                         </div>
                     </div>
 
@@ -153,41 +153,111 @@ export const Dashboard = () => {
 
                     </div>
                 </div>
+            </section>
 
 
-
-                {/* <!-- Data Table --> */}
-                <div className="glass-card table-card">
-                    <div className="card-header">
-                        <div>
-                            <h2 className="card-title">Recent Transactions</h2>
-                            <p className="card-subtitle">Latest orders and payments</p>
-                        </div>
-                        <div className="card-actions">
-                            <button className="card-btn">View All</button>
-                            <button className="card-btn">Export</button>
-                        </div>
+            {/* Data Table   Recent Transactions */}
+            <section className="glass-card">
+                <div className="card-header">
+                    <div>
+                        <h2 className="card-title">Recent Transactions</h2>
+                        <p className="card-subtitle">Latest orders and payments</p>
                     </div>
-                    <div className="table-wrapper">
-                        <table className="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Customer</th>
-                                    <th>Product</th>
-                                    <th>Date</th>
-                                    <th>Status</th>
-                                    <th>Amount</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><div className="table-user"><div className="table-avatar" style={{ background: "linear-gradient(135deg, var(--emerald-light), var(--emerald))" }}>JD</div><div className="table-user-info"><span className="table-user-name">John Doe</span><span className="table-user-email">john@example.com</span></div></div></td>
-                                    <td>Premium Plan</td>
-                                    <td>Jan 15, 2025</td>
-                                    <td><span className="status-badge completed">Completed</span></td>
-                                    <td><span className="table-amount">$299.00</span></td>
-                                </tr>
-                                {/* <tr>
+                    <div className="card-actions flex gap-2">
+                        <button className="card-btn">View All</button>
+                        <button className="card-btn">Export</button>
+                    </div>
+                </div>
+
+                <div className="table-wrapper overflow-x-auto -mx-[10px] px-[10px]">
+                    <table className="data-table w-full min-w-[700px] border-collapse">
+                        <thead className="text-left text-[12px] uppercase tracking-wide text-muted border-b ">
+                            <tr className="*:p-4">
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr className="transition hover:bg-hover *:p-4 text-sm text-alt-text text-left">
+                                <td>
+                                    <div className="table-user flex items-center gap-3">
+                                        <div className="table-avatar size-[38px] rounded-[10px] flex items-center justify-center font-semibold text-[13px]" style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))" }}>JD</div>
+                                        <div className="table-user-info flex flex-col">
+                                            <span className="table-user-name text-text font-medium">John Doe</span>
+                                            <span className="table-user-email text-xs text-muted">john@example.com</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Premium Plan</td>
+                                <td>Jan 15, 2025</td>
+                                <td>
+                                    <span className="status-badge completed inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[rgba(16,185,129,0.15)] text-green-500 ">
+                                        <span className="size-1.5 rounded-full bg-amber-300"></span>
+                                        Completed</span>
+                                </td>
+                                <td><span className="table-amount font-mono font-semibold text-text">$299.00</span></td>
+                            </tr>
+                            <tr className="transition hover:bg-hover *:p-4 text-sm text-alt-text text-left">
+                                <td>
+                                    <div className="table-user flex items-center gap-3">
+                                        <div className="table-avatar size-[38px] rounded-[10px] flex items-center justify-center font-semibold text-[13px]" style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))" }}>JD</div>
+                                        <div className="table-user-info flex flex-col">
+                                            <span className="table-user-name text-text font-medium">John Doe</span>
+                                            <span className="table-user-email text-xs text-muted">john@example.com</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Premium Plan</td>
+                                <td>Jan 15, 2025</td>
+                                <td>
+                                    <span className="status-badge completed inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[rgba(16,185,129,0.15)] text-green-500 ">
+                                        <span className="size-1.5 rounded-full bg-amber-300"></span>
+                                        Completed</span>
+                                </td>
+                                <td><span className="table-amount font-mono font-semibold text-text">$299.00</span></td>
+                            </tr>
+                            <tr className="transition hover:bg-hover *:p-4 text-sm text-alt-text text-left">
+                                <td>
+                                    <div className="table-user flex items-center gap-3">
+                                        <div className="table-avatar size-[38px] rounded-[10px] flex items-center justify-center font-semibold text-[13px]" style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))" }}>JD</div>
+                                        <div className="table-user-info flex flex-col">
+                                            <span className="table-user-name text-text font-medium">John Doe</span>
+                                            <span className="table-user-email text-xs text-muted">john@example.com</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Premium Plan</td>
+                                <td>Jan 15, 2025</td>
+                                <td>
+                                    <span className="status-badge completed inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[rgba(16,185,129,0.15)] text-green-500 ">
+                                        <span className="size-1.5 rounded-full bg-amber-300"></span>
+                                        Completed</span>
+                                </td>
+                                <td><span className="table-amount font-mono font-semibold text-text">$299.00</span></td>
+                            </tr>
+                            <tr className="transition hover:bg-hover *:p-4 text-sm text-alt-text text-left">
+                                <td>
+                                    <div className="table-user flex items-center gap-3">
+                                        <div className="table-avatar size-[38px] rounded-[10px] flex items-center justify-center font-semibold text-[13px]" style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))" }}>JD</div>
+                                        <div className="table-user-info flex flex-col">
+                                            <span className="table-user-name text-text font-medium">John Doe</span>
+                                            <span className="table-user-email text-xs text-muted">john@example.com</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Premium Plan</td>
+                                <td>Jan 15, 2025</td>
+                                <td>
+                                    <span className="status-badge completed inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[rgba(16,185,129,0.15)] text-green-500 ">
+                                        <span className="size-1.5 rounded-full bg-amber-300"></span>
+                                        Completed</span>
+                                </td>
+                                <td><span className="table-amount font-mono font-semibold text-text">$299.00</span></td>
+                            </tr>
+                            {/* <tr>
                                     <td><div className="table-user"><div className="table-avatar" style="background: linear-gradient(135deg, var(--gold), var(--amber));">AS</div><div className="table-user-info"><span className="table-user-name">Anna Smith</span><span className="table-user-email">anna@example.com</span></div></div></td>
                                     <td>Enterprise License</td>
                                     <td>Jan 14, 2025</td>
@@ -215,11 +285,12 @@ export const Dashboard = () => {
                                     <td><span className="status-badge completed">Completed</span></td>
                                     <td><span className="table-amount">$199.00</span></td>
                                 </tr> */}
-                            </tbody>
-                        </table>
-                    </div>
+                        </tbody>
+                    </table>
                 </div>
             </section>
+
+
 
 
 

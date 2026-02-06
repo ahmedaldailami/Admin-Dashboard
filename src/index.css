@@ -145,6 +145,10 @@
     @apply text-[13px] text-muted mt-1;
 }
 
+@utility card-btn {
+    @apply px-4 py-2 glassy rounded-lg text-alt-text text-[13px] transition hover:bg-hover hover:border-primary-light hover:text-text;
+}
+
 @utility item-hover {
     @apply bg-hover text-text;
 }
@@ -330,4 +334,27 @@
 
 .stat-card {
     position: relative;
+}
+
+
+
+
+
+
+.table-wrapper::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    border-radius: 4px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
 }
