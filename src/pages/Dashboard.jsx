@@ -75,7 +75,7 @@ export const Dashboard = () => {
             {/*  Top Navbar  */}
             <Navbar />
             {/*     Stats Cards    */}
-            <section className="stats-grid grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-7">
+            <section className="stats-grid grid md:grid-cols-2 xl:grid-cols-4 gap-6 mb-7">
 
                 {stats.map((e) => {
                     return (
@@ -85,7 +85,7 @@ export const Dashboard = () => {
             </section>
 
 
-            <section className="content-grid grid grid-cols-[2fr_1fr] gap-6 mb-[30px]">
+            <section className="content-grid grid grid-cols-1 xl:grid-cols-[2fr_1fr] gap-6 mb-[30px]">
                 {/* <!-- Chart Card --> */}
                 <div className="glass-card min-h-96">
                     <div className="card-header">

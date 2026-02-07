@@ -18,7 +18,7 @@ function App() {
       {/* <ThemeToggle /> */}
       <Sidebar />
 
-      <section className="ml-70 p-7 min-h-dvh ">
+      <section className="lg:ml-70 p-2 md:p-7 min-h-dvh ">
         <Dashboard />
       </section>
 

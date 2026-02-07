@@ -60,7 +60,7 @@ export const Sidebar = () => {
 
     return (
         <>
-            <aside className="fixed left-0 top-0 glassy w-70 h-full p-6 z-50 transition duration-75 overflow-y-scroll" style={{ scrollbarWidth: "none" }} id="sidebar">
+            <aside className=" lg:block fixed hidden left-0 top-0 glassy w-70 h-full p-6 z-50 transition duration-75 overflow-y-scroll " style={{ scrollbarWidth: "none" }} id="sidebar">
 
                 {/*           start  sidebar header             */}
                 <div className="flex items-center gap-3 pb-7 mb-7 border-b">

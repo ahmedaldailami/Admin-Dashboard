@@ -27,7 +27,7 @@ export const ThemeToggle = () => {
         }
     }
     return (
-        <button onClick={toggleTheme} className="nav-btn size-11 glassy rounded-xl flex justify-center items-center cursor-pointer relative hover:bg-hover hover:border-primary-light" id="theme-toggle" title="Toggle Light/Dark Mode">
+        <button onClick={toggleTheme} className="nav-btn size-8 md:size-11 glassy rounded-xl flex justify-center items-center cursor-pointer relative hover:bg-hover hover:border-primary-light" id="theme-toggle" title="Toggle Light/Dark Mode">
             {isDarkMode ?
                 <svg className="icon-sun size-5 text-alt-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <circle cx="12" cy="12" r="4" />
