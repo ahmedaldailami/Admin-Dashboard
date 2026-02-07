@@ -25,7 +25,10 @@ export const GlassCard3D = ({ stat }) => {
         });
     }
 
-
+    const st = {
+        background: "linear-gradient(135deg, rgba(52, 211, 153, 0.2), rgba(52, 211, 153, 0.05))",
+        boxShadow: "0 8px 32px rgba(52, 211, 153, 0.2)"
+    }
 
     return (
         // glass - card glass - card - 3d stat - card
@@ -39,7 +42,7 @@ export const GlassCard3D = ({ stat }) => {
                         {stat.change}
                     </span>
                 </div>
-                <div className="stat-icon size-14 rounded-2xl flex items-center justify-center bg-amber-300 cyan">
+                <div className="stat-icon size-14 rounded-2xl flex items-center justify-center cyan" style={st}>
                     {stat.icon}
                 </div>
             </div>

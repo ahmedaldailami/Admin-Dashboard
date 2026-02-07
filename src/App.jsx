@@ -1,6 +1,8 @@
+import { Route, Routes } from "react-router-dom"
 import { Sidebar } from "./components/Sidebar"
 import { ThemeToggle } from "./components/ThemeToggle"
 import { Dashboard } from "./pages/Dashboard"
+import { Analytics } from "./pages/Analytics"
 
 function App() {
 
@@ -19,7 +21,10 @@ function App() {
       <Sidebar />
 
       <section className="lg:ml-70 p-2 md:p-7 min-h-dvh ">
-        <Dashboard />
+        <Routes>
+          <Route path="*" element={<Dashboard />} />
+          <Route path="Analytics" element={<Analytics />} />
+        </Routes>
       </section>
 
     </div>
