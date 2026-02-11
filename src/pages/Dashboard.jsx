@@ -1,6 +1,7 @@
 import { Activity } from "react"
 import { GlassCard3D } from "../components/GlassCard3D"
 import { Navbar } from "../components/Navbar"
+import { Bar, BarChart, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 
 export const Dashboard = () => {
     const stats = [
@@ -70,6 +71,26 @@ export const Dashboard = () => {
 
 
 
+
+    const data = [
+        { month: "Jan", users: 40 },
+        { month: "Feb", users: 60 },
+        { month: "Mar", users: 50 },
+        { month: "Apr", users: 80 },
+        { month: "May", users: 60 },
+        { month: "Jun", users: 80 },
+        { month: "Jul", users: 40 },
+        { month: "AUg", users: 60 },
+        { month: "Sep", users: 20 },
+        { month: "Oct", users: 80 },
+        { month: "Nov", users: 70 },
+        { month: "Des", users: 50 },
+    ];
+
+
+
+
+
     return (
         <>
             {/*  Top Navbar  */}
@@ -101,6 +122,21 @@ export const Dashboard = () => {
                     </div>
 
 
+                    <div className="overflow-x-auto">
+                        <ResponsiveContainer width="700" height={250}>
+                            <BarChart  data={data}>
+                                <XAxis dataKey="month" stroke="var(--color-muted)" />
+                                <YAxis stroke="var(--color-muted)" />
+                                {/* <Tooltip /> */}
+                                <Bar dataKey="users" fill="var(--color-primary)" radius={[12,12]} />
+                            </BarChart>
+                        </ResponsiveContainer>
+                    </div>
+
+
+
+
+{/* 
                     <div className="chart-wrapper overflow-x-auto -mx-[10px] px-[10px]">
                         <div className="chart-containe relative flex h-[250px] min-w-[500px]">
                             <div className="chart-y-axis flex flex-col justify-between py-5 pr-3 text-right font-mono text-[11px] text-muted">
@@ -124,9 +160,11 @@ export const Dashboard = () => {
                                 <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-amber" style={{ height: "140px" }}></div><span className="chart-label text-[11px]  text-muted font-medium">Oct</span></div>
                                 <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-emerald" style={{ height: "175px" }}></div><span className="chart-label text-[11px text-muted font-medium">Nov</span></div>
                                 <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-gold" style={{ height: "200px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Dec</span></div>
+                                <Bar dataKey="users" />
                             </div>
+
                         </div>
-                    </div>
+                    </div> */}
                 </div>
 
                 {/* <!-- Activity Feed --> */}

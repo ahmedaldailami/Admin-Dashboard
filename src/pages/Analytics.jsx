@@ -1,6 +1,7 @@
 import { Activity } from "react"
 import { GlassCard3D } from "../components/GlassCard3D"
 import { Navbar } from "../components/Navbar"
+import { Bar, BarChart, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 
 export const Analytics = () => {
     const stats = [
@@ -65,6 +66,39 @@ export const Analytics = () => {
     ]
 
 
+    const data = [
+        { day: 1, users: 40 },
+        { day: 2, users: 30 },
+        { day: 3, users: 45 },
+        { day: 4, users: 20 },
+        { day: 5, users: 40 },
+        { day: 6, users: 30 },
+        { day: 7, users: 40 },
+        { day: 8, users: 35 },
+        { day: 9, users: 30 },
+        { day: 10, users: 40 },
+        { day: 11, users: 25 },
+        { day: 12, users: 27 },
+        { day: 13, users: 37 },
+        { day: 14, users: 30 },
+        { day: 15, users: 45 },
+        { day: 16, users: 42 },
+        { day: 17, users: 32 },
+        { day: 18, users: 36 },
+        { day: 19, users: 40 },
+        { day: 20, users: 38 },
+        { day: 21, users: 27 },
+        { day: 22, users: 30 },
+        { day: 23, users: 42 },
+        { day: 24, users: 28 },
+        { day: 25, users: 38 },
+        { day: 26, users: 30 },
+        { day: 27, users: 40 },
+        { day: 28, users: 44 },
+        { day: 29, users: 34 },
+        { day: 30, users: 42 },
+    ];
+
 
     return (
         <>
@@ -97,6 +131,20 @@ export const Analytics = () => {
                     </div>
 
 
+
+                    <div className="overflow-x-auto">
+                        <ResponsiveContainer width="700" height={250}>
+                            <BarChart data={data}>
+                                <XAxis dataKey="day" tick={{ fontSize: 12 }} stroke="var(--color-muted)" />
+                                <YAxis tick={{ fontSize: 12 }} stroke="var(--color-muted)" />
+                                <Tooltip />
+                                <Bar dataKey="users" fill="var(--color-primary)" radius={[12, 12]} />
+                            </BarChart>
+                        </ResponsiveContainer>
+                    </div>
+
+
+{/* 
                     <div className="chart-wrapper overflow-x-auto -mx-[10px] px-[10px]">
                         <div className="chart-containe relative flex h-[250px] min-w-[500px]">
                             <div className="chart-y-axis flex flex-col justify-between py-5 pr-3 text-right font-mono text-[11px] text-muted">
@@ -122,7 +170,7 @@ export const Analytics = () => {
                                 <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-gold" style={{ height: "200px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Dec</span></div>
                             </div>
                         </div>
-                    </div>
+                    </div> */}
                 </div>
 
                 {/*       Top Pages    */}
