@@ -73,7 +73,7 @@ export const Dashboard = () => {
     return (
         <>
             {/*  Top Navbar  */}
-            <Navbar />
+            <Navbar PageTitle="Dashboard Overview" />
             {/*     Stats Cards    */}
             <section className="stats-grid grid md:grid-cols-2 xl:grid-cols-4 gap-6 mb-7">
 

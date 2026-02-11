@@ -8,7 +8,7 @@ import { Users } from "./pages/Users"
 function App() {
 
   return (
-    <div className=" h-[2000px]">
+    <div className="">
 
       {/* <!-- Animated Background --> */}
       <div className="background"></div>

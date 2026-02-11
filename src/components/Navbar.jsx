@@ -1,11 +1,11 @@
 import { ThemeToggle } from "./ThemeToggle"
 
-export const Navbar = () => {
+export const Navbar = ({PageTitle}) => {
     return (
         <>
             {/*  Top Navbar  */}
             <nav className="navbar flex items-center justify-between flex-wrap gap-5 mb-7">
-                <h1 className="page-title text-2xl font-semibold">Dashboard Overview</h1>
+                <h1 className="page-title text-2xl md:text-3xl font-semibold">{PageTitle}</h1>
 
                 <div className="navbar-right flex md:flex-row-reverse flex-wrap items-center gap-3 md:gap-4">
 
