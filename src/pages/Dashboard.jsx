@@ -377,11 +377,12 @@ export const Dashboard = () => {
                     <ProgressBar label={"Edge"} value={6} color={"var(--color-secondary)"} />
                 </GlassCard>
 
+
                 <GlassCard title={"Countries"} subtitle={"Top traffic sources"}>
-                    <ProgressBar label={"🇺🇸 United States"} value={38} color={"var(--color-secondary)"} />
-                    <ProgressBar label={"🇬🇧 United Kingdom"} value={18} color={"var(--color-secondary)"} />
-                    <ProgressBar label={"🇩🇪 Germany"} value={12} color={"var(--color-secondary)"} />
-                    <ProgressBar label={"🇨🇦 Canada"} value={9} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"UI Design"} value={85} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"Backend API"} value={62} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"Testing"} value={45} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"Documentation"} value={28} color={"var(--color-secondary)"} />
 
                 </GlassCard>
             </section>

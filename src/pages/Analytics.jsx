@@ -1,7 +1,9 @@
 import { Activity } from "react"
 import { GlassCard3D } from "../components/GlassCard3D"
 import { Navbar } from "../components/Navbar"
-import { Bar, BarChart, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
+import { Bar, BarChart, Line, LineChart, Pie, Cell, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
+import { GlassCard } from "../components/GlassCard"
+import { ProgressBar } from "../components/ProgressBar"
 
 export const Analytics = () => {
     const stats = [
@@ -100,6 +102,14 @@ export const Analytics = () => {
     ];
 
 
+    const datax = [
+        { name: "Organic Search", value: 50 },
+        { name: "Social Media", value: 30 },
+        { name: "Direct Traffic", value: 20 },
+    ];
+    const COLORS = ["var(--color-primary)", "var(--color-primary-light)", "var(--color-background)"];
+
+
     return (
         <>
             {/*  Top Navbar  */}
@@ -144,7 +154,7 @@ export const Analytics = () => {
                     </div>
 
 
-{/* 
+                    {/* 
                     <div className="chart-wrapper overflow-x-auto -mx-[10px] px-[10px]">
                         <div className="chart-containe relative flex h-[250px] min-w-[500px]">
                             <div className="chart-y-axis flex flex-col justify-between py-5 pr-3 text-right font-mono text-[11px] text-muted">
@@ -200,138 +210,45 @@ export const Analytics = () => {
             </section>
 
 
-            {/* Data Table   Recent Transactions */}
-            <section className="glass-card">
-                <div className="card-header">
-                    <div>
-                        <h2 className="card-title">Recent Transactions</h2>
-                        <p className="card-subtitle">Latest orders and payments</p>
-                    </div>
-                    <div className="card-actions flex gap-2">
-                        <button className="card-btn">View All</button>
-                        <button className="card-btn">Export</button>
-                    </div>
-                </div>
 
-                <div className="table-wrapper overflow-x-auto -mx-[10px] px-[10px]">
-                    <table className="data-table w-full min-w-[700px] border-collapse">
-                        <thead className="text-left text-[12px] uppercase tracking-wide text-muted border-b ">
-                            <tr className="*:p-4">
-                                <th>Customer</th>
-                                <th>Product</th>
-                                <th>Date</th>
-                                <th>Status</th>
-                                <th>Amount</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr className="transition hover:bg-hover *:p-4 text-sm text-alt-text text-left">
-                                <td>
-                                    <div className="table-user flex items-center gap-3">
-                                        <div className="table-avatar size-[38px] rounded-[10px] flex items-center justify-center font-semibold text-[13px]" style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))" }}>JD</div>
-                                        <div className="table-user-info flex flex-col">
-                                            <span className="table-user-name text-text font-medium">John Doe</span>
-                                            <span className="table-user-email text-xs text-muted">john@example.com</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Premium Plan</td>
-                                <td>Jan 15, 2025</td>
-                                <td>
-                                    <span className="status-badge completed inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[rgba(16,185,129,0.15)] text-green-500 ">
-                                        <span className="size-1.5 rounded-full bg-amber-300"></span>
-                                        Completed</span>
-                                </td>
-                                <td><span className="table-amount font-mono font-semibold text-text">$299.00</span></td>
-                            </tr>
-                            <tr className="transition hover:bg-hover *:p-4 text-sm text-alt-text text-left">
-                                <td>
-                                    <div className="table-user flex items-center gap-3">
-                                        <div className="table-avatar size-[38px] rounded-[10px] flex items-center justify-center font-semibold text-[13px]" style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))" }}>JD</div>
-                                        <div className="table-user-info flex flex-col">
-                                            <span className="table-user-name text-text font-medium">John Doe</span>
-                                            <span className="table-user-email text-xs text-muted">john@example.com</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Premium Plan</td>
-                                <td>Jan 15, 2025</td>
-                                <td>
-                                    <span className="status-badge completed inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[rgba(16,185,129,0.15)] text-green-500 ">
-                                        <span className="size-1.5 rounded-full bg-amber-300"></span>
-                                        Completed</span>
-                                </td>
-                                <td><span className="table-amount font-mono font-semibold text-text">$299.00</span></td>
-                            </tr>
-                            <tr className="transition hover:bg-hover *:p-4 text-sm text-alt-text text-left">
-                                <td>
-                                    <div className="table-user flex items-center gap-3">
-                                        <div className="table-avatar size-[38px] rounded-[10px] flex items-center justify-center font-semibold text-[13px]" style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))" }}>JD</div>
-                                        <div className="table-user-info flex flex-col">
-                                            <span className="table-user-name text-text font-medium">John Doe</span>
-                                            <span className="table-user-email text-xs text-muted">john@example.com</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Premium Plan</td>
-                                <td>Jan 15, 2025</td>
-                                <td>
-                                    <span className="status-badge completed inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[rgba(16,185,129,0.15)] text-green-500 ">
-                                        <span className="size-1.5 rounded-full bg-amber-300"></span>
-                                        Completed</span>
-                                </td>
-                                <td><span className="table-amount font-mono font-semibold text-text">$299.00</span></td>
-                            </tr>
-                            <tr className="transition hover:bg-hover *:p-4 text-sm text-alt-text text-left">
-                                <td>
-                                    <div className="table-user flex items-center gap-3">
-                                        <div className="table-avatar size-[38px] rounded-[10px] flex items-center justify-center font-semibold text-[13px]" style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))" }}>JD</div>
-                                        <div className="table-user-info flex flex-col">
-                                            <span className="table-user-name text-text font-medium">John Doe</span>
-                                            <span className="table-user-email text-xs text-muted">john@example.com</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Premium Plan</td>
-                                <td>Jan 15, 2025</td>
-                                <td>
-                                    <span className="status-badge completed inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[rgba(16,185,129,0.15)] text-green-500 ">
-                                        <span className="size-1.5 rounded-full bg-amber-300"></span>
-                                        Completed</span>
-                                </td>
-                                <td><span className="table-amount font-mono font-semibold text-text">$299.00</span></td>
-                            </tr>
-                            {/* <tr>
-                                    <td><div className="table-user"><div className="table-avatar" style="background: linear-gradient(135deg, var(--gold), var(--amber));">AS</div><div className="table-user-info"><span className="table-user-name">Anna Smith</span><span className="table-user-email">anna@example.com</span></div></div></td>
-                                    <td>Enterprise License</td>
-                                    <td>Jan 14, 2025</td>
-                                    <td><span className="status-badge processing">Processing</span></td>
-                                    <td><span className="table-amount">$1,499.00</span></td>
-                                </tr>
-                                <tr>
-                                    <td><div className="table-user"><div className="table-avatar" style="background: linear-gradient(135deg, var(--success), var(--emerald));">MJ</div><div className="table-user-info"><span className="table-user-name">Mike Johnson</span><span className="table-user-email">mike@example.com</span></div></div></td>
-                                    <td>Team Bundle</td>
-                                    <td>Jan 13, 2025</td>
-                                    <td><span className="status-badge completed">Completed</span></td>
-                                    <td><span className="table-amount">$599.00</span></td>
-                                </tr>
-                                <tr>
-                                    <td><div className="table-user"><div className="table-avatar" style="background: linear-gradient(135deg, var(--coral), var(--gold));">EW</div><div className="table-user-info"><span className="table-user-name">Emily White</span><span className="table-user-email">emily@example.com</span></div></div></td>
-                                    <td>Starter Plan</td>
-                                    <td>Jan 12, 2025</td>
-                                    <td><span className="status-badge pending">Pending</span></td>
-                                    <td><span className="table-amount">$49.00</span></td>
-                                </tr>
-                                <tr>
-                                    <td><div className="table-user"><div className="table-avatar" style="background: linear-gradient(135deg, var(--emerald), var(--gold));">RB</div><div className="table-user-info"><span className="table-user-name">Robert Brown</span><span className="table-user-email">robert@example.com</span></div></div></td>
-                                    <td>Pro Annual</td>
-                                    <td>Jan 11, 2025</td>
-                                    <td><span className="status-badge completed">Completed</span></td>
-                                    <td><span className="table-amount">$199.00</span></td>
-                                </tr> */}
-                        </tbody>
-                    </table>
-                </div>
+
+
+
+
+            <section className="content-grid grid grid-cols-1 xl:grid-cols-3 gap-6 mb-[30px]">
+                <GlassCard title={"Devices"} subtitle={"Traffic by device type"}>
+                    <ResponsiveContainer width="100%" height={200}>
+                        <PieChart>
+                            <Pie
+                                data={datax}
+                                innerRadius={60}
+                                outerRadius={80}
+                                paddingAngle={4}
+                                dataKey="value"
+                            >
+                                {datax.map((entry, index) => (
+                                    <Cell key={index} fill={COLORS[index]} />
+                                ))}
+                            </Pie>
+                        </PieChart>
+                    </ResponsiveContainer>
+
+                </GlassCard>
+
+                <GlassCard title={"Browsers"} subtitle={"Traffic by browser"}>
+                    <ProgressBar label={"Chrome"} value={64} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"Safari"} value={22} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"Firefox"} value={8} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"Edge"} value={6} color={"var(--color-secondary)"} />
+                </GlassCard>
+
+                <GlassCard title={"Countries"} subtitle={"Top traffic sources"}>
+                    <ProgressBar label={"🇺🇸 United States"} value={38} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"🇬🇧 United Kingdom"} value={18} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"🇩🇪 Germany"} value={12} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"🇨🇦 Canada"} value={9} color={"var(--color-secondary)"} />
+
+                </GlassCard>
             </section>
 
 
