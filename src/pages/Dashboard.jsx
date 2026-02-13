@@ -2,7 +2,10 @@ import { Activity } from "react"
 import { GlassCard3D } from "../components/GlassCard3D"
 import { Navbar } from "../components/Navbar"
 import { Bar, BarChart, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
+import { PieChart, Pie, Cell } from "recharts";
+
 import { GlassCard } from "../components/GlassCard"
+import { ProgressBar } from "../components/ProgressBar";
 
 export const Dashboard = () => {
     const stats = [
@@ -88,6 +91,15 @@ export const Dashboard = () => {
         { month: "Des", users: 50 },
     ];
 
+
+
+    const datax = [
+        { name: "Organic Search", value: 50 },
+        { name: "Social Media", value: 30 },
+        { name: "Direct Traffic", value: 20 },
+    ];
+
+    const COLORS = ["#10B981", "#F59E0B", "#F97316"];
 
 
 
@@ -331,18 +343,52 @@ export const Dashboard = () => {
 
 
             <section className="content-grid grid grid-cols-1 xl:grid-cols-3 gap-6 mb-[30px]">
-                <div className="glass-card activity-card max-h-[380px] flex flex-col">
-                    <div className="card-header">
-                        <div>
-                            <h2 className="card-title">Devices</h2>
-                            <p className="card-subtitle">Traffic by device type</p>
-                        </div>
-                    </div>
-                </div>
                 <GlassCard title={"Devices"} subtitle={"Traffic by device type"}>
-                    <p>fghjkl;'vghjbnkm</p>
+                    {/* <ResponsiveContainer width="100%" height={200}>
+                        <PieChart>
+                            <Pie
+                                data={datax}
+                                innerRadius={60}
+                                outerRadius={80}
+                                paddingAngle={4}
+                                dataKey="value"
+                            >
+                                {datax.map((entry, index) => (
+                                    <Cell key={index} fill={COLORS[index]} />
+                                ))}
+                            </Pie>
+                        </PieChart>
+                    </ResponsiveContainer> */}
+
+
+                    <ResponsiveContainer width="100%" height={300}>
+                        <PieChart>
+                            <Pie data={datax} dataKey="value" />
+                            <Tooltip />
+                        </PieChart>
+                    </ResponsiveContainer>
+
+                </GlassCard>
+
+                <GlassCard title={"Browsers"} subtitle={"Traffic by browser"}>
+                    <ProgressBar label={"Chrome"} value={64} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"Safari"} value={22} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"Firefox"} value={8} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"Edge"} value={6} color={"var(--color-secondary)"} />
+                </GlassCard>
+
+                <GlassCard title={"Countries"} subtitle={"Top traffic sources"}>
+                    <ProgressBar label={"🇺🇸 United States"} value={38} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"🇬🇧 United Kingdom"} value={18} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"🇩🇪 Germany"} value={12} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"🇨🇦 Canada"} value={9} color={"var(--color-secondary)"} />
+
                 </GlassCard>
             </section>
+
+
+
+
 
 
 
