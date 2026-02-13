@@ -2,6 +2,7 @@ import { Activity } from "react"
 import { GlassCard3D } from "../components/GlassCard3D"
 import { Navbar } from "../components/Navbar"
 import { Bar, BarChart, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
+import { GlassCard } from "../components/GlassCard"
 
 export const Dashboard = () => {
     const stats = [
@@ -124,11 +125,11 @@ export const Dashboard = () => {
 
                     <div className="overflow-x-auto">
                         <ResponsiveContainer width="700" height={250}>
-                            <BarChart  data={data}>
+                            <BarChart data={data}>
                                 <XAxis dataKey="month" stroke="var(--color-muted)" />
                                 <YAxis stroke="var(--color-muted)" />
                                 {/* <Tooltip /> */}
-                                <Bar dataKey="users" fill="var(--color-primary)" radius={[12,12]} />
+                                <Bar dataKey="users" fill="var(--color-primary)" radius={[12, 12]} />
                             </BarChart>
                         </ResponsiveContainer>
                     </div>
@@ -136,7 +137,7 @@ export const Dashboard = () => {
 
 
 
-{/* 
+                    {/* 
                     <div className="chart-wrapper overflow-x-auto -mx-[10px] px-[10px]">
                         <div className="chart-containe relative flex h-[250px] min-w-[500px]">
                             <div className="chart-y-axis flex flex-col justify-between py-5 pr-3 text-right font-mono text-[11px] text-muted">
@@ -195,7 +196,7 @@ export const Dashboard = () => {
 
 
             {/* Data Table   Recent Transactions */}
-            <section className="glass-card">
+            <section className="glass-card mb-[30px]">
                 <div className="card-header">
                     <div>
                         <h2 className="card-title">Recent Transactions</h2>
@@ -328,6 +329,20 @@ export const Dashboard = () => {
                 </div>
             </section>
 
+
+            <section className="content-grid grid grid-cols-1 xl:grid-cols-3 gap-6 mb-[30px]">
+                <div className="glass-card activity-card max-h-[380px] flex flex-col">
+                    <div className="card-header">
+                        <div>
+                            <h2 className="card-title">Devices</h2>
+                            <p className="card-subtitle">Traffic by device type</p>
+                        </div>
+                    </div>
+                </div>
+                <GlassCard title={"Devices"} subtitle={"Traffic by device type"}>
+                    <p>fghjkl;'vghjbnkm</p>
+                </GlassCard>
+            </section>
 
 
 
