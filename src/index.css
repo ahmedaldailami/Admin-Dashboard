@@ -130,7 +130,7 @@
 
 
 @utility glassy {
-    @apply bg-background backdrop-blur-xl border;
+    @apply bg-background backdrop-blur-xl border rounded-lg;
 }
 
 @utility card-header {

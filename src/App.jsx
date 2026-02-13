@@ -4,6 +4,7 @@ import { ThemeToggle } from "./components/ThemeToggle"
 import { Dashboard } from "./pages/Dashboard"
 import { Analytics } from "./pages/Analytics"
 import { Users } from "./pages/Users"
+import { Settings } from "./pages/Settings"
 
 function App() {
 
@@ -26,6 +27,7 @@ function App() {
           <Route path="*" element={<Dashboard />} />
           <Route path="Analytics" element={<Analytics />} />
           <Route path="Users" element={<Users />} />
+          <Route path="Settings" element={<Settings />} />
         </Routes>
       </section>
 

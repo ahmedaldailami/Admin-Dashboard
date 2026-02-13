@@ -343,7 +343,15 @@ export const Dashboard = () => {
 
 
             <section className="content-grid grid grid-cols-1 xl:grid-cols-3 gap-6 mb-[30px]">
-                <GlassCard title={"Devices"} subtitle={"Traffic by device type"}>
+
+                <GlassCard title={"Browsers"} subtitle={"Traffic by browser"}>
+                    <ProgressBar label={"Chrome"} value={64} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"Safari"} value={22} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"Firefox"} value={8} color={"var(--color-secondary)"} />
+                    <ProgressBar label={"Edge"} value={6} color={"var(--color-secondary)"} />
+                </GlassCard>
+
+                <GlassCard title={"Traffic Sources"} subtitle={"User acquisition breakdown"}>
                     {/* <ResponsiveContainer width="100%" height={200}>
                         <PieChart>
                             <Pie
@@ -370,15 +378,7 @@ export const Dashboard = () => {
 
                 </GlassCard>
 
-                <GlassCard title={"Browsers"} subtitle={"Traffic by browser"}>
-                    <ProgressBar label={"Chrome"} value={64} color={"var(--color-secondary)"} />
-                    <ProgressBar label={"Safari"} value={22} color={"var(--color-secondary)"} />
-                    <ProgressBar label={"Firefox"} value={8} color={"var(--color-secondary)"} />
-                    <ProgressBar label={"Edge"} value={6} color={"var(--color-secondary)"} />
-                </GlassCard>
-
-
-                <GlassCard title={"Countries"} subtitle={"Top traffic sources"}>
+                <GlassCard title={"Project Progress"} subtitle={"Current sprint status"}>
                     <ProgressBar label={"UI Design"} value={85} color={"var(--color-secondary)"} />
                     <ProgressBar label={"Backend API"} value={62} color={"var(--color-secondary)"} />
                     <ProgressBar label={"Testing"} value={45} color={"var(--color-secondary)"} />
