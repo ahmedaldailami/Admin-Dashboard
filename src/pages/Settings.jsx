@@ -6,6 +6,7 @@ import { PieChart, Pie, Cell } from "recharts";
 
 import { GlassCard } from "../components/GlassCard"
 import { ProgressBar } from "../components/ProgressBar";
+import { SittingsRow } from "../components/SittingsRow";
 
 export const Settings = () => {
 
@@ -108,9 +109,9 @@ export const Settings = () => {
                                 <p className="text-muted text-sm">admin@templatemo.com • Administrator</p>
                             </div>
                         </div>
-
-                        {/* <div className="settings-section">
-                            <h3 className="settings-section-title">Profile Information</h3>
+                        {/*    start  settings-section        */}
+                        <div className="mb-8">
+                            <h3 className="settingsTitle">Profile Information</h3>
                             <div className="form-grid">
                                 <div className="form-group-settings">
                                     <label>First Name</label>
@@ -133,42 +134,34 @@ export const Settings = () => {
                                     <textarea>Dashboard template creator and web design enthusiast. Building beautiful interfaces for modern applications.</textarea>
                                 </div>
                             </div>
-                        </div> */}
+                        </div>
 
-                        {/* <div className="settings-section">
-                            <h3 className="settings-section-title">Preferences</h3>
-                            <div className="settings-row">
-                                <div className="settings-label">
-                                    <span className="settings-label-title">Language</span>
-                                    <span className="settings-label-desc">Select your preferred language</span>
-                                </div>
-                                <select className="settings-select">
+                        <div className="mb-8">
+                            <h3 className="settingsTitle">Preferences</h3>
+                            <SittingsRow title={"Language"} desc={"Select your preferred language"}>
+                                <select className="settingsSelect">
                                     <option>English (US)</option>
                                     <option>English (UK)</option>
                                     <option>Spanish</option>
                                     <option>French</option>
                                     <option>German</option>
                                 </select>
-                            </div>
-                            <div className="settings-row">
-                                <div className="settings-label">
-                                    <span className="settings-label-title">Timezone</span>
-                                    <span className="settings-label-desc">Set your local timezone</span>
-                                </div>
-                                <select className="settings-select">
+                            </SittingsRow>
+                            <SittingsRow title={"Timezone"} desc={"Set your local timezone"}>
+                                <select className="settingsSelect">
                                     <option>UTC -08:00 (Pacific)</option>
                                     <option>UTC -05:00 (Eastern)</option>
                                     <option>UTC +00:00 (London)</option>
                                     <option>UTC +01:00 (Berlin)</option>
                                     <option>UTC +09:00 (Tokyo)</option>
                                 </select>
-                            </div>
-                        </div> */}
-                        {/* 
-                        <div className="btn-group">
-                            <button className="btn btn-primary" style="width: auto;">Save Changes</button>
-                            <button className="btn btn-secondary" style="width: auto;">Cancel</button>
-                        </div> */}
+                            </SittingsRow>
+                        </div>
+
+                        <div className="flex gap-3 mt-6">
+                            <button className="inline-flex items-center justify-center gap-2.5 py-3.5 px-7 rounded-xl text-sm font-medium cursor-pointer transition duration-400 w-auto gradiant hover:-translate-y-1">Save Changes</button>
+                            <button className="inline-flex items-center justify-center gap-2.5 py-3.5 px-7 rounded-xl text-sm font-medium cursor-pointer transition duration-400 w-auto glassy hover:bg-hover ">Cancel</button>
+                        </div>
                     </div>
                 </GlassCard>
             </section>

@@ -31,7 +31,6 @@
 
 @layer base {
     :root {
-
         --primary: 161, 94%, 30%;
         --primary-light: 158, 64%, 52%;
 
@@ -157,6 +156,14 @@
 }
 
 
+
+@utility settingsTitle {
+    @apply text-lg font-semibold mb-5 pb-3 border-b
+}
+
+@utility settingsSelect {
+    @apply py-2.5 px-4 bg-primary border rounded-lg text-text text-sm cursor-pointer pr-9 focus:outline-0 focus:border-primary-light shadow-amber-50
+}
 
 
 #root {
