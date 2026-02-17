@@ -5,13 +5,8 @@ import { Link, useLocation } from "react-router-dom";
 export const Sidebar = () => {
 
     const [tuggle, setTuggle] = useState(false);
-    // const [location, setLocation] = useState("Dashboard");
-
 
     const lo = useLocation();
-    // setLocation(lo)
-
-
 
     const navMenu = [
         {
@@ -94,9 +89,10 @@ export const Sidebar = () => {
                                         <Link to={e.link} className={`nav-link flex items-center gap-3.5 px-5 py-3.5 rounded-xl text-alt-text hover:item-hover active:item-hover  ${"/" + e.link === lo.pathname ? "item-hover" : ""}`}>
                                             {e.icon}
                                             {e.title}
-                                            {e.new ? (<span className="nav-badge ml-auto bg-amber-300 text-white text-xs font-semibold px-2 py-1 rounded-2xl">New</span>) : (<></>)}
+                                            {e.new ? (<span className="nav-badge ml-auto gradiant text-white text-xs font-semibold px-2 py-1 rounded-2xl">New</span>) : (<></>)}
                                         </Link>
                                     </li>
+                                    // linear - gradient(135deg, var(--gold), var(--amber))
                                 )
                             })
                             }

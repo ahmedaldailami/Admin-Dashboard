@@ -26,7 +26,7 @@ export const Settings = () => {
             </svg>
             ),
             title: "Security",
-            new: true,
+            new: false,
         },
         {
             link: "Notifications",
@@ -45,7 +45,7 @@ export const Settings = () => {
             </svg>
             ),
             title: "Appearance",
-            new: false,
+            new: true,
         },
         {
             link: "Billing",
@@ -69,6 +69,8 @@ export const Settings = () => {
             {/*  Top Navbar  */}
             <Navbar PageTitle="Settings" />
             <section className="content-grid grid grid-cols-1 xl:grid-cols-[1fr_4fr] gap-6 mb-[30px]">
+
+                {/*           start     navMenu       */}
                 <GlassCard>
                     <ul>
                         {navMenu.map((e) => {
@@ -77,7 +79,7 @@ export const Settings = () => {
                                     <a href={e.link} className="nav-link flex items-center gap-3.5 px-5 py-3.5 rounded-xl text-md text-alt-text hover:item-hover active:item-hover">
                                         {e.icon}
                                         {e.title}
-                                        {e.new ? (<span className="nav-badge ml-auto bg-amber-300 text-white text-xs font-semibold px-2 py-1 rounded-2xl">New</span>) : (<></>)}
+                                        {e.new ? (<span className="gradiant ml-auto text-white text-xs font-semibold px-2 py-1 rounded-2xl">New</span>) : (<></>)}
                                     </a>
                                 </li>
                             )
@@ -85,6 +87,9 @@ export const Settings = () => {
                         }
                     </ul>
                 </GlassCard>
+                {/*           end     navMenu       */}
+
+
                 <GlassCard>
                     {/* <!-- Profile Tab --> */}
                     <div className="settings-tab-content active" id="tab-profile">
@@ -159,7 +164,7 @@ export const Settings = () => {
                                 </select>
                             </div>
                         </div> */}
-{/* 
+                        {/* 
                         <div className="btn-group">
                             <button className="btn btn-primary" style="width: auto;">Save Changes</button>
                             <button className="btn btn-secondary" style="width: auto;">Cancel</button>

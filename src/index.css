@@ -152,6 +152,9 @@
 @utility item-hover {
     @apply bg-hover text-text;
 }
+@utility gradiant {
+    @apply bg-gradient-to-l from-[var(--color-primary)] to-[var(--color-secondary)];
+}
 
 
 
