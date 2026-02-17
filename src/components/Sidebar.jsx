@@ -92,7 +92,6 @@ export const Sidebar = () => {
                                             {e.new ? (<span className="nav-badge ml-auto gradiant text-white text-xs font-semibold px-2 py-1 rounded-2xl">New</span>) : (<></>)}
                                         </Link>
                                     </li>
-                                    // linear - gradient(135deg, var(--gold), var(--amber))
                                 )
                             })
                             }

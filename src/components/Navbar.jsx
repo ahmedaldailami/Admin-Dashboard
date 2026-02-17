@@ -1,12 +1,24 @@
+import { useLocation, useNavigate } from "react-router-dom"
 import { ThemeToggle } from "./ThemeToggle"
 
-export const Navbar = ({PageTitle}) => {
+export const Navbar = ({ PageTitle }) => {
+    const loc = useLocation().pathname.slice(1);
+    const navigate = useNavigate()
+
     return (
         <>
             {/*  Top Navbar  */}
-            <nav className="navbar flex items-center justify-between flex-wrap gap-5 mb-7">
-                <h1 className="page-title text-2xl md:text-3xl font-semibold">{PageTitle}</h1>
-
+            <nav className="navbar flex items-center justify-between flex-wrap gap-5 mb-8">
+                <div>
+                    <h1 className="page-title text-2xl md:text-3xl font-semibold">{PageTitle}</h1>
+                    {loc !== "Dashboard" &&
+                        <div className="text-[13px] flex gap-2 py-5 ">
+                            <button onClick={() => navigate("/Dashboard")} className="cursor-pointer">Dashboard</button>
+                            <span className="text-muted">/</span>
+                            <span className="text-muted">{loc}</span>
+                        </div>
+                    }
+                </div>
                 <div className="navbar-right flex md:flex-row-reverse flex-wrap items-center gap-3 md:gap-4">
 
                     <button className="nav-btn size-8 md:size-11 glassy rounded-xl flex justify-center items-center cursor-pointer relative hover:bg-hover hover:border-primary-light ">
