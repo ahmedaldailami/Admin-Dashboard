@@ -1,9 +1,17 @@
 import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 
 
 export const Sidebar = () => {
 
     const [tuggle, setTuggle] = useState(false);
+    // const [location, setLocation] = useState("Dashboard");
+
+
+    const lo = useLocation();
+    // setLocation(lo)
+
+
 
     const navMenu = [
         {
@@ -83,11 +91,11 @@ export const Sidebar = () => {
                             {navMenu.map((e) => {
                                 return (
                                     <li key={e.title} className="nav-item mb-1" >
-                                        <a href={e.link} className="nav-link flex items-center gap-3.5 px-5 py-3.5 rounded-xl text-alt-text hover:item-hover active:item-hover">
+                                        <Link to={e.link} className={`nav-link flex items-center gap-3.5 px-5 py-3.5 rounded-xl text-alt-text hover:item-hover active:item-hover  ${"/" + e.link === lo.pathname ? "item-hover" : ""}`}>
                                             {e.icon}
                                             {e.title}
                                             {e.new ? (<span className="nav-badge ml-auto bg-amber-300 text-white text-xs font-semibold px-2 py-1 rounded-2xl">New</span>) : (<></>)}
-                                        </a>
+                                        </Link>
                                     </li>
                                 )
                             })
@@ -134,7 +142,7 @@ export const Sidebar = () => {
                 <svg className="size-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="18" x2="21" y2="18" />
                 </svg>
-            </button>
+            </button >
         </>
     )
 }
