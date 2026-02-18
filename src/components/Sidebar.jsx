@@ -10,7 +10,7 @@ export const Sidebar = () => {
 
     const navMenu = [
         {
-            link: "Dashboard",
+            link: "",
             icon: (<svg className="nav-icon w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <rect x="3" y="3" width="7" height="7" rx="1" />
                 <rect x="14" y="3" width="7" height="7" rx="1" />

@@ -11,9 +11,9 @@ export const Navbar = ({ PageTitle }) => {
             <nav className="navbar flex items-center justify-between flex-wrap gap-5 mb-8">
                 <div>
                     <h1 className="page-title text-2xl md:text-3xl font-semibold">{PageTitle}</h1>
-                    {loc !== "Dashboard" &&
+                    {loc !== "" &&
                         <div className="text-[13px] flex gap-2 py-5 ">
-                            <button onClick={() => navigate("/Dashboard")} className="cursor-pointer">Dashboard</button>
+                            <button onClick={() => navigate("/")} className="cursor-pointer">Dashboard</button>
                             <span className="text-muted">/</span>
                             <span className="text-muted">{loc}</span>
                         </div>
