@@ -1,10 +1,9 @@
 import { Route, Routes } from "react-router-dom"
 import { Sidebar } from "./components/Sidebar"
-import { ThemeToggle } from "./components/ThemeToggle"
 import { Dashboard } from "./pages/Dashboard"
 import { Analytics } from "./pages/Analytics"
 import { Users } from "./pages/Users"
-import { Settings } from "./pages/Settings"
+import { Settings } from "./pages/settings/Settings"
 
 function App() {
 
