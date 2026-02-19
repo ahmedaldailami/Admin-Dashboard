@@ -7,6 +7,7 @@ import { PieChart, Pie, Cell } from "recharts";
 import { GlassCard } from "../components/GlassCard"
 import { ProgressBar } from "../components/ProgressBar";
 import { SittingsRow } from "../components/SittingsRow";
+import InputField from "../components/InputField";
 
 export const Settings = () => {
 
@@ -112,28 +113,48 @@ export const Settings = () => {
                         {/*    start  settings-section        */}
                         <div className="mb-8">
                             <h3 className="settingsTitle">Profile Information</h3>
-                            <div className="form-grid">
+                            <div className="grid md:grid-cols-2 gap-5 ">
                                 <div className="form-group-settings">
-                                    <label>First Name</label>
-                                    <input type="text" value="Template" />
+                                    <InputField
+                                        label="First Name"
+                                        placeholder="Ahmed"
+                                        id="fName"
+                                        type="text"
+                                    />
                                 </div>
                                 <div className="form-group-settings">
-                                    <label>Last Name</label>
-                                    <input type="text" value="Mo" />
+                                    <InputField
+                                        label="Last Name"
+                                        placeholder="Adnan"
+                                        id="lName"
+                                        type="text"
+                                    />
                                 </div>
                                 <div className="form-group-settings">
-                                    <label>Email Address</label>
-                                    <input type="email" value="admin@templatemo.com" />
+                                    {/* Email */}
+                                    <InputField
+                                        label="Email Address"
+                                        placeholder="admin@ahmedadnan.com"
+                                        id="email"
+                                        type="text"
+                                    />
                                 </div>
                                 <div className="form-group-settings">
-                                    <label>Phone Number</label>
-                                    <input type="tel" value="+1 (555) 123-4567" />
+                                    <InputField
+                                        label="Phone Number*"
+                                        placeholder="+967 (772) 554-203"
+                                        id="Phone"
+                                        type="tel"
+                                    />
                                 </div>
                                 <div className="form-group-settings full-width">
                                     <label>Bio</label>
                                     <textarea>Dashboard template creator and web design enthusiast. Building beautiful interfaces for modern applications.</textarea>
                                 </div>
                             </div>
+
+
+
                         </div>
 
                         <div className="mb-8">
