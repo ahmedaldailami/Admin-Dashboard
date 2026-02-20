@@ -13,6 +13,7 @@ import Switch from "../../components/failds/switch";
 import { ProfileTab } from "./tabs/ProfileTab";
 import { Route, Routes } from "react-router-dom";
 import { SecurityTab } from "./tabs/SecurityTab";
+import { NotificationsTab } from "./tabs/NotificationsTab";
 
 export const Settings = () => {
 
@@ -99,7 +100,8 @@ export const Settings = () => {
                         <Route path="profile" element={<ProfileTab />} />
                     </Routes> */}
 
-                    <SecurityTab />
+                    {/* <SecurityTab /> */}
+                    <NotificationsTab />
 
                 </GlassCard>
             </section>
