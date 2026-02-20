@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom"
+import InputField from "../components/failds/InputField"
 import { GlassCard } from "../components/GlassCard"
 
 export const Register = () => {
@@ -6,67 +8,59 @@ export const Register = () => {
         background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))",
         boxShadow: "0 8px 32px rgba(5, 150, 105, 0.3)"
     }
-    const logo = {
-        background: "linear-gradient(135deg, var(--color-primary-light), var(--color-secondary))",
-        backgroundClip: "text",
-        textFillColor: "transparent",
-    }
     return (
-        <>
+        <div className="w-full max-w-[440px] m-auto">
+            <GlassCard className="flex justify-center">
+                <div className="login-header text-center">
+                    <div className="w-18 h-18 m-auto mb-3 rounded-xl flex items-center justify-center font-extrabold text-3xl" style={st}>P</div>
+                    <h1 className="login-title text-2xl font-bold py-3">Create Account</h1>
+                    <p className="login-subtitle text-sm text-muted">Start your journey with PerfectDash</p>
+                </div>
 
-            <div className="w-full max-w-[440px] m-auto text-center">
-                <GlassCard className="login-card">
+                <form data-validate data-redirect="index.html" className="flex flex-col gap-4 my-8 p-3">
+                    <InputField
+                        label="Full Name"
+                        placeholder="Enter Your Full Name"
+                        id="FullName"
+                        type="text"
+                    />
+                    <InputField
+                        label="Email Address"
+                        placeholder="Enter Your Email"
+                        id="Email"
+                        type="email"
+                    />
+                    <InputField
+                        label="Password"
+                        placeholder="Create a Password"
+                        id="password"
+                        type="password"
+                    />
+                    <InputField
+                        label="Confirm Password"
+                        placeholder="Confirm Your Password"
+                        id="Cpaassword"
+                        type="password"
+                    />
+                    <div>
 
-
-                    <div className="login-header">
-                        <div className="w-11 h-11 rounded-xl flex items-center justify-center font-extrabold text-xl" style={st}>P</div>
-                        <h1 className="login-title">Create Account</h1>
-                        <p className="login-subtitle">Start your journey with PerfectDash</p>
+                    <input className="size-4 m-2" type="checkbox" required />
+                    <span className="text-xs">
+                        I agree to the <a href="#" className="text-primary-light">Terms & Conditions</a>
+                    </span>
                     </div>
-
-                    {/* <form data-validate data-redirect="index.html">
-                        <div class="form-group">
-                            <label class="form-label" for="fullname">Full Name</label>
-                            <input type="text" id="fullname" class="form-input" placeholder="Enter your full name" required />
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" for="email">Email Address</label>
-                            <input type="email" id="email" class="form-input" placeholder="Enter your email" required />
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" for="password">Password</label>
-                            <input type="password" id="password" class="form-input" placeholder="Create a password" required />
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" for="confirm-password">Confirm Password</label>
-                            <input type="password" id="confirm-password" class="form-input" placeholder="Confirm your password" required />
-                        </div>
-
-                        <div class="form-row" style="margin-bottom: 24px;">
-                            <label class="checkbox-label">
-                                <input type="checkbox" required />
-                                    I agree to the <a href="#" style="color: var(--emerald-light);">Terms & Conditions</a>
-                            </label>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary">
-                            Create Account
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <line x1="5" y1="12" x2="19" y2="12" />
-                                <polyline points="12 5 19 12 12 19" />
-                            </svg>
+                    <button type="submit" className="inline-flex items-center justify-center gap-2.5 py-2.5 rounded-xl text-md font-medium cursor-pointer transition duration-400 w-full gradiant hover:-translate-y-1">
+                        Create Account →
                         </button>
-                    </form> */}
+                    
+                </form>
 
-                    {/* <div class="divider">
+                {/* <div class="divider">
                         <span>or sign up with</span>
                     </div> */}
-
-                    {/* <div class="social-login">
-                        <button class="social-btn" title="Sign up with Google">
+{/* 
+                <div className="social-login">
+                        <button className="social-btn" title="Sign up with Google">
                             <svg viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
                                 <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
@@ -74,23 +68,22 @@ export const Register = () => {
                                 <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
                             </svg>
                         </button>
-                        <button class="social-btn" title="Sign up with Apple">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
+                        <button className="social-btn" title="Sign up with Apple">
+                            <svg viewBox="0 0 24 24" fill="red">
                                 <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
                             </svg>
                         </button>
-                        <button class="social-btn" title="Sign up with GitHub">
+                        <button className="social-btn" title="Sign up with GitHub">
                             <svg viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
                             </svg>
                         </button>
                     </div> */}
 
-                    <p className="login-footer">
-                        Already have an account? <a href="login.html">Sign In</a>
-                    </p>
-                </GlassCard>
-            </div>
-        </>
+                <p className="text-sm text-muted py-5 text-center">
+                    Already have an account? <Link to="login" className="text-primary-light">Sign In</Link>
+                </p>
+            </GlassCard>
+        </div>
     )
 }

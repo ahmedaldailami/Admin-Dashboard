@@ -102,7 +102,7 @@ export const Sidebar = () => {
                         <span className="nav-section-title text-xs font-semibold uppercase text-muted mb-3 pl-4">Account</span>
                         <ul>
                             <li className="nav-item  mb-1">
-                                <Link to="login" className="nav-link  flex items-center gap-3.5 px-5 py-3.5 rounded-xl text-alt-text hover:item-hover active:item-hover">
+                                <Link to="Register" className="nav-link  flex items-center gap-3.5 px-5 py-3.5 rounded-xl text-alt-text hover:item-hover active:item-hover">
                                     <svg className="nav-icon w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
                                         <polyline points="16 17 21 12 16 7" />

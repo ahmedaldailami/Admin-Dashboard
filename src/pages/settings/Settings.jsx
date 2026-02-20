@@ -62,8 +62,8 @@ export const Settings = () => {
         <>
             {/*  Top Navbar  */}
             <Navbar PageTitle="Settings" />
+            
             <section className="content-grid grid grid-cols-1 lg:grid-cols-[2fr_4fr] xl:grid-cols-[1fr_4fr] gap-6 mb-[30px]">
-
                 {/*           start     navMenu       */}
                 <GlassCard>
                     <ul>
@@ -85,15 +85,7 @@ export const Settings = () => {
 
 
                 <GlassCard>
-                    {/* <!-- Profile Tab --> */}
-                    {/* <Routes>
-                        <Route path="Settings/Profile" element={<ProfileTab />} />
-                    </Routes> */}
-
-                    {/* <NotificationsTab /> */}
-                    {/* <AppearanceTab /> */}
-                    {/* <BillingTab /> */}
-                        {outlet}
+                    {outlet}
                 </GlassCard>
             </section>
 

@@ -41,6 +41,8 @@ function App() {
             <Route path="Appearance" element={<AppearanceTab />} />
             <Route path="Billing" element={<BillingTab />} />
           </Route>
+          
+          <Route path="Register" element={<Register />} />
           <Route path="Login" element={<Register />} />
         </Routes>
       </section>
