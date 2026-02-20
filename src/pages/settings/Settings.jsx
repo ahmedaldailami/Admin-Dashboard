@@ -15,6 +15,7 @@ import { Route, Routes } from "react-router-dom";
 import { SecurityTab } from "./tabs/SecurityTab";
 import { NotificationsTab } from "./tabs/NotificationsTab";
 import { AppearanceTab } from "./tabs/AppearanceTab";
+import { BillingTab } from "./tabs/BillingTab";
 
 export const Settings = () => {
 
@@ -103,7 +104,8 @@ export const Settings = () => {
 
                     {/* <SecurityTab /> */}
                     {/* <NotificationsTab /> */}
-                    <AppearanceTab />
+                    {/* <AppearanceTab /> */}
+                    <BillingTab />
 
                 </GlassCard>
             </section>

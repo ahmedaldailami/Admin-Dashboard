@@ -146,38 +146,6 @@ export const Dashboard = () => {
                         </ResponsiveContainer>
                     </div>
 
-
-
-
-                    {/* 
-                    <div className="chart-wrapper overflow-x-auto -mx-[10px] px-[10px]">
-                        <div className="chart-containe relative flex h-[250px] min-w-[500px]">
-                            <div className="chart-y-axis flex flex-col justify-between py-5 pr-3 text-right font-mono text-[11px] text-muted">
-                                <span className="">$100K</span>
-                                <span>$80K</span>
-                                <span>$60K</span>
-                                <span>$40K</span>
-                                <span>$20K</span>
-                                <span>$0</span>
-                            </div>
-                            <div className="chart-placeholder flex-1 flex items-end justify-between gap-2 py-5 border-l pl-3">
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-emerald" style={{ height: "120px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Jan</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-gold" style={{ height: "160px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Feb</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-coral" style={{ height: "90px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Mar</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-teal" style={{ height: "140px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Apr</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-amber" style={{ height: "180px" }}></div><span className="chart-label text-[11px] text-muted font-medium">May</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-emerald" style={{ height: "130px" }}></div><span className="chart-label text-[11px] text-muted font-mediuM>">Jun</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-gold" style={{ height: "170px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Jul</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-coral" style={{ height: "150px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Aug</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-teal" style={{ height: "190px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Sep</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-amber" style={{ height: "140px" }}></div><span className="chart-label text-[11px]  text-muted font-medium">Oct</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-emerald" style={{ height: "175px" }}></div><span className="chart-label text-[11px text-muted font-medium">Nov</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-gold" style={{ height: "200px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Dec</span></div>
-                                <Bar dataKey="users" />
-                            </div>
-
-                        </div>
-                    </div> */}
                 </div>
 
                 {/* <!-- Activity Feed --> */}
