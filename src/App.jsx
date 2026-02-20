@@ -4,6 +4,7 @@ import { Dashboard } from "./pages/Dashboard"
 import { Analytics } from "./pages/Analytics"
 import { Users } from "./pages/Users"
 import { Settings } from "./pages/settings/Settings"
+import { Register } from "./pages/Register"
 
 function App() {
 
@@ -27,6 +28,7 @@ function App() {
           <Route path="Analytics" element={<Analytics />} />
           <Route path="Users" element={<Users />} />
           <Route path="Settings" element={<Settings />} />
+          <Route path="Login" element={<Register />} />
         </Routes>
       </section>
 

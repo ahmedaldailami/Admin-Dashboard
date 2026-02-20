@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 
 export const Sidebar = () => {
 
-    const [tuggle, setTuggle] = useState(false);
+    const [open, setOpen] = useState(true);
 
     const lo = useLocation();
 
@@ -68,8 +68,7 @@ export const Sidebar = () => {
 
     return (
         <>
-            <aside className=" lg:block fixed hidden left-0 top-0 glassy w-70 h-full p-6 z-50 transition duration-75 overflow-y-scroll " style={{ scrollbarWidth: "none" }} id="sidebar">
-
+            <aside className={`sm:none lg:block w-70 p-6 glassy fixed left-0 top-0 h-full  z-50 transition-all duration-175  overflow-y-scroll " style={{ scrollbarWidth: "none" }} id="sidebar ${open ? "translate-x-0" : "-translate-x-96 lg:-translate-x-0"}`}>
                 {/*           start  sidebar header             */}
                 <div className="flex items-center gap-3 pb-7 mb-7 border-b">
                     <div className="w-11 h-11 rounded-xl flex items-center justify-center font-extrabold text-xl" style={st}>P</div>
@@ -103,14 +102,14 @@ export const Sidebar = () => {
                         <span className="nav-section-title text-xs font-semibold uppercase text-muted mb-3 pl-4">Account</span>
                         <ul>
                             <li className="nav-item  mb-1">
-                                <a href="login.html" className="nav-link  flex items-center gap-3.5 px-5 py-3.5 rounded-xl text-alt-text hover:item-hover active:item-hover">
+                                <Link to="login" className="nav-link  flex items-center gap-3.5 px-5 py-3.5 rounded-xl text-alt-text hover:item-hover active:item-hover">
                                     <svg className="nav-icon w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
                                         <polyline points="16 17 21 12 16 7" />
                                         <line x1="21" y1="12" x2="9" y2="12" />
                                     </svg>
                                     Logout
-                                </a>
+                                </Link>
                             </li>
                         </ul>
                     </li>
@@ -133,7 +132,7 @@ export const Sidebar = () => {
                 {/*  end Sidebar User Profile  */}
             </aside >
             {/*  Mobile Menu Toggle */}
-            <button className="mobile-menu-toggle flex items-center justify-center fixed bottom-6 right-6 size-14 rounded-2xl cursor-pointer z-[100] bg-amber-600 lg:hidden " style={{ boxShadow: "0 8px 32px rgba(5, 150, 105, 0.3)" }} onClick={() => { setTuggle(!tuggle) }}>
+            <button className="mobile-menu-toggle flex items-center justify-center fixed bottom-6 right-6 size-14 rounded-2xl cursor-pointer z-[100] bg-amber-600 lg:hidden " style={{ boxShadow: "0 8px 32px rgba(5, 150, 105, 0.3)" }} onClick={() => { setOpen((prev) => !prev) }}>
                 <svg className="size-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="18" x2="21" y2="18" />
                 </svg>
