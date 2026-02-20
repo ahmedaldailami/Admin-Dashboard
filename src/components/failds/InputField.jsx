@@ -20,7 +20,7 @@ function InputField(props) {
         type={type}
         id={id}
         placeholder={placeholder}
-        className={`mt-2 flex h-12 w-full items-center justify-center rounded-xl bg-background backdrop-blur-xl p-3 text-sm outline-none placeholder:!text-white ${
+        className={`mt-2 flex h-12 w-full items-center justify-center rounded-xl bg-background backdrop-blur-xl p-3 text-sm outline-non ${
           disabled === true
             ? "!border-none !bg-gray-100 placeholder:!text-[rgba(255,255,255,0.15)]"
             : state === "error"

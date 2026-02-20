@@ -14,75 +14,75 @@ export const SecurityTab = () => {
             {/*    start  settings-section        */}
             <div className="mb-8">
                 <h3 className="settingsTitle">Change Password</h3>
-                <div className="grid md:grid-cols-2 gap-5 mb-5">
-                    <div className="form-group-settings">
+                <div className="mb-5">
+                    <InputField
+                        label="Current Password"
+                        placeholder="Enter Current Password"
+                        id="URpassword"
+                        type="password"
+                    />
+                    <div className="grid grid-cols-2 gap-5 mt-5">
                         <InputField
-                            label="First Name"
-                            placeholder="Ahmed"
-                            id="fName"
-                            type="text"
+                            label="New Password"
+                            placeholder="Enter New Password"
+                            id="Npassword"
+                            type="password"
                         />
-                    </div>
-                    <div className="form-group-settings">
-                        <InputField
-                            label="Last Name"
-                            placeholder="Adnan"
-                            id="lName"
-                            type="text"
-                        />
-                    </div>
-                    <div className="form-group-settings">
                         {/* Email */}
                         <InputField
-                            label="Email Address"
-                            placeholder="admin@ahmedadnan.com"
-                            id="email"
-                            type="text"
-                        />
-                    </div>
-                    <div className="form-group-settings">
-                        <InputField
-                            label="Phone Number*"
-                            placeholder="+967 (772) 554-203"
-                            id="Phone"
-                            type="tel"
+                            label="Confirm New Password"
+                            placeholder="Confirm New Password"
+                            id="Cpaassword"
+                            type="password"
                         />
                     </div>
                 </div>
-                <div className="form-group-settings full-width">
-                    <label className="text-sm font-medium text-alt-text">Bio</label>
-                    <textarea className="resize-y min-h-24 w-full px-3 py-4 bg-background rounded-xl placeholder:text-white text-sm outline-0">Dashboard template creator and web design enthusiast. Building beautiful interfaces for modern applications.</textarea>
-                </div>
-
 
 
             </div>
 
             <div className="mb-8">
-                <h3 className="settingsTitle">Preferences</h3>
-                <SittingsRow title={"Language"} desc={"Select your preferred language"}>
-                    <select className="settingsSelect">
-                        <option>English (US)</option>
-                        <option>English (UK)</option>
-                        <option>Spanish</option>
-                        <option>French</option>
-                        <option>German</option>
-                    </select>
+                <h3 className="settingsTitle">Two-Factor Authentication</h3>
+
+
+
+                <SittingsRow title={"Enable 2FA"} desc={"Add an extra layer of security to your account"}>
+                    <Switch color="primary" />
                 </SittingsRow>
-                <SittingsRow title={"Timezone"} desc={"Set your local timezone"}>
-                    <select className="settingsSelect">
-                        <option>UTC -08:00 (Pacific)</option>
-                        <option>UTC -05:00 (Eastern)</option>
-                        <option>UTC +00:00 (London)</option>
-                        <option>UTC +01:00 (Berlin)</option>
-                        <option>UTC +09:00 (Tokyo)</option>
-                    </select>
+
+                <SittingsRow title={"SMS Authentication"} desc={"Receive codes via SMS"}>
+                    <Switch color="primary" />
                 </SittingsRow>
-                <Switch color="red" />
+
+
+                <SittingsRow title={"Authenticator App"} desc={"Use Google Authenticator or similar"}>
+                    <Switch color="primary" />
+                </SittingsRow>
+
+            </div>
+
+
+
+            <div className="mb-8">
+                <h3 className="settingsTitle">Active Sessions</h3>
+
+                <SittingsRow title={"Chrome on MacOS"} desc={"San Francisco, CA • Current session"}>
+                    <Switch color="primary" />
+                </SittingsRow>
+
+                <SittingsRow title={"Safari on iPhone"} desc={"San Francisco, CA • 2 hours ago"}>
+                    <Switch color="primary" />
+                </SittingsRow>
+
+
+                <SittingsRow title={"Firefox on Windows"} desc={"New York, NY • 3 days ago"}>
+                    <Switch color="primary" />
+                </SittingsRow>
+
             </div>
 
             <div className="flex gap-3 mt-6">
-                <button className="inline-flex items-center justify-center gap-2.5 py-3.5 px-7 rounded-xl text-sm font-medium cursor-pointer transition duration-400 w-auto gradiant hover:-translate-y-1">Save Changes</button>
+                <button className="inline-flex items-center justify-center gap-2.5 py-3.5 px-7 rounded-xl text-sm font-medium cursor-pointer transition duration-400 w-auto gradiant hover:-translate-y-1">Update Password</button>
                 <button className="inline-flex items-center justify-center gap-2.5 py-3.5 px-7 rounded-xl text-sm font-medium cursor-pointer transition duration-400 w-auto glassy hover:bg-hover ">Cancel</button>
             </div>
         </div>
