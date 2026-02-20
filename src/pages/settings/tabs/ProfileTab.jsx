@@ -36,7 +36,7 @@ export const ProfileTab = () => {
                             placeholder="Ahmed"
                             id="fName"
                             type="text"
-                            extra= "*:placeholder:!text-white"
+                            extra="*:placeholder:!text-white"
                         />
                     </div>
                     <div className="form-group-settings">

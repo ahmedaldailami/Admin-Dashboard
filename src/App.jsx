@@ -5,6 +5,11 @@ import { Analytics } from "./pages/Analytics"
 import { Users } from "./pages/Users"
 import { Settings } from "./pages/settings/Settings"
 import { Register } from "./pages/Register"
+import { ProfileTab } from "./pages/settings/tabs/ProfileTab"
+import { SecurityTab } from "./pages/settings/tabs/SecurityTab"
+import { NotificationsTab } from "./pages/settings/tabs/NotificationsTab"
+import { AppearanceTab } from "./pages/settings/tabs/AppearanceTab"
+import { BillingTab } from "./pages/settings/tabs/BillingTab"
 
 function App() {
 
@@ -25,9 +30,17 @@ function App() {
       <section className="lg:ml-70 p-2 md:p-7 min-h-dvh ">
         <Routes>
           <Route path="*" element={<Dashboard />} />
-          <Route path="Analytics" element={<Analytics />} />
+          <Route path="/Analytics" element={<Analytics />} />
           <Route path="Users" element={<Users />} />
-          <Route path="Settings" element={<Settings />} />
+
+          <Route path="/Settings" element={<Settings />}>
+            <Route index element={<ProfileTab />} />
+            <Route path="*" element={<ProfileTab />} />
+            <Route path="Security" element={<SecurityTab />} />
+            <Route path="Notifications" element={<NotificationsTab />} />
+            <Route path="Appearance" element={<AppearanceTab />} />
+            <Route path="Billing" element={<BillingTab />} />
+          </Route>
           <Route path="Login" element={<Register />} />
         </Routes>
       </section>

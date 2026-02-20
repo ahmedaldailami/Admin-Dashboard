@@ -1,24 +1,12 @@
-import { Activity } from "react"
-import { GlassCard3D } from "../../components/GlassCard3D"
 import { Navbar } from "../../components/Navbar"
-import { Bar, BarChart, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
-import { PieChart, Pie, Cell } from "recharts";
 
 import { GlassCard } from "../../components/GlassCard"
-import { ProgressBar } from "../../components/ProgressBar";
-import { SittingsRow } from "../../components/SittingsRow";
-import InputField from "../../components/failds/InputField";
-import Radio from "../../components/failds/radio";
-import Switch from "../../components/failds/switch";
 import { ProfileTab } from "./tabs/ProfileTab";
-import { Route, Routes } from "react-router-dom";
-import { SecurityTab } from "./tabs/SecurityTab";
-import { NotificationsTab } from "./tabs/NotificationsTab";
-import { AppearanceTab } from "./tabs/AppearanceTab";
+import { Link, Route, Routes, useOutlet } from "react-router-dom";
 import { BillingTab } from "./tabs/BillingTab";
 
 export const Settings = () => {
-
+    const outlet = useOutlet();
 
     const navMenu = [
         {
@@ -82,11 +70,11 @@ export const Settings = () => {
                         {navMenu.map((e) => {
                             return (
                                 <li key={e.title} className="nav-item mb-2" >
-                                    <a href={e.link} className="nav-link flex items-center gap-3.5 px-5 py-3.5 rounded-xl text-md text-alt-text hover:item-hover active:item-hover">
+                                    <Link to={e.link} className="nav-link flex items-center gap-3.5 px-5 py-3.5 rounded-xl text-md text-alt-text hover:item-hover active:item-hover">
                                         {e.icon}
                                         {e.title}
                                         {e.new ? (<span className="gradiant ml-auto text-white text-xs font-semibold px-2 py-1 rounded-2xl">New</span>) : (<></>)}
-                                    </a>
+                                    </Link>
                                 </li>
                             )
                         })
@@ -99,14 +87,13 @@ export const Settings = () => {
                 <GlassCard>
                     {/* <!-- Profile Tab --> */}
                     {/* <Routes>
-                        <Route path="profile" element={<ProfileTab />} />
+                        <Route path="Settings/Profile" element={<ProfileTab />} />
                     </Routes> */}
 
-                    {/* <SecurityTab /> */}
                     {/* <NotificationsTab /> */}
                     {/* <AppearanceTab /> */}
-                    <BillingTab />
-
+                    {/* <BillingTab /> */}
+                        {outlet}
                 </GlassCard>
             </section>
 
