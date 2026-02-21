@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom"
 import InputField from "../components/failds/InputField"
 import { GlassCard } from "../components/GlassCard"
+import { ThemeToggle } from "../components/ThemeToggle";
 
 export const Login = () => {
     const navigate = useNavigate();
@@ -10,6 +11,9 @@ export const Login = () => {
     }
     return (
         <div className="w-full max-w-[440px] m-auto">
+            <div className=" fixed top-7 right-7 z-50">
+            <ThemeToggle />
+            </div>
             <GlassCard className="flex justify-center">
                 <div className="login-header text-center">
                     <div className="w-18 h-18 m-auto mb-3 rounded-xl flex items-center justify-center font-extrabold text-3xl" style={st}>P</div>
@@ -39,7 +43,7 @@ export const Login = () => {
                     </div>
 
 
-                    <button type="submit" className="inline-flex items-center justify-center gap-2.5 py-2.5 rounded-xl text-md font-medium cursor-pointer transition duration-400 w-full gradiant hover:-translate-y-1">
+                    <button onClick={() => navigate("/")} type="submit" className="inline-flex items-center justify-center gap-2.5 py-2.5 rounded-xl text-md font-medium cursor-pointer transition duration-400 w-full gradiant hover:-translate-y-1">
                         Sign In  →
                     </button>
 

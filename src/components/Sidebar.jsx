@@ -6,8 +6,7 @@ export const Sidebar = () => {
 
     const [open, setOpen] = useState(true);
 
-    const lo = useLocation();
-
+    const lo = useLocation().pathname.slice(1);
     const navMenu = [
         {
             link: "",
@@ -85,7 +84,7 @@ export const Sidebar = () => {
                             {navMenu.map((e) => {
                                 return (
                                     <li key={e.title} className="nav-item mb-1" >
-                                        <Link to={e.link} className={`nav-link flex items-center gap-3.5 px-5 py-3.5 rounded-xl text-alt-text hover:item-hover active:item-hover  ${"/" + e.link === lo.pathname ? "item-hover" : ""}`}>
+                                        <Link to={e.link} className={`nav-link flex items-center gap-3.5 px-5 py-3.5 rounded-xl text-alt-text hover:item-hover active:item-hover  ${e.link === lo ? "item-hover" : ""}`}>
                                             {e.icon}
                                             {e.title}
                                             {e.new ? (<span className="nav-badge ml-auto gradiant text-white text-xs font-semibold px-2 py-1 rounded-2xl">New</span>) : (<></>)}

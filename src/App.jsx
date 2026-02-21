@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom"
+import { Route, Routes, useLocation } from "react-router-dom"
 import { Sidebar } from "./components/Sidebar"
 import { Dashboard } from "./pages/Dashboard"
 import { Analytics } from "./pages/Analytics"
@@ -14,6 +14,9 @@ import { Login } from "./pages/Login.jsx"
 
 function App() {
 
+  const loc = useLocation().pathname.slice(1);
+  console.log(loc);
+
   return (
     <div className="">
 
@@ -24,11 +27,9 @@ function App() {
       <div className="orb orb-3"></div>
 
 
+      {loc !== "Login" && loc !== "Register" && <Sidebar />}
 
-      {/* <ThemeToggle /> */}
-      <Sidebar />
-
-      <section className="lg:ml-70 p-2 md:p-7 min-h-dvh ">
+      <section className={`${loc !== "Login" && loc !== "Register" && "lg:ml-70"} p-2 md:p-7 min-h-dvh `}>
         <Routes>
           <Route path="*" element={<Dashboard />} />
           <Route path="/Analytics" element={<Analytics />} />
@@ -42,7 +43,7 @@ function App() {
             <Route path="Appearance" element={<AppearanceTab />} />
             <Route path="Billing" element={<BillingTab />} />
           </Route>
-          
+
           <Route path="Register" element={<Register />} />
           <Route path="Login" element={<Login />} />
         </Routes>
