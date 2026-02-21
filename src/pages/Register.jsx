@@ -1,9 +1,9 @@
-import { Link } from "react-router-dom"
+import { useNavigate } from "react-router-dom"
 import InputField from "../components/failds/InputField"
 import { GlassCard } from "../components/GlassCard"
 
 export const Register = () => {
-
+    const navigate = useNavigate();
     const st = {
         background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))",
         boxShadow: "0 8px 32px rgba(5, 150, 105, 0.3)"
@@ -44,21 +44,21 @@ export const Register = () => {
                     />
                     <div>
 
-                    <input className="size-4 m-2" type="checkbox" required />
-                    <span className="text-xs">
-                        I agree to the <a href="#" className="text-primary-light">Terms & Conditions</a>
-                    </span>
+                        <input className="size-4 m-2" type="checkbox" required />
+                        <span className="text-xs">
+                            I agree to the <a href="#" className="text-primary-light">Terms & Conditions</a>
+                        </span>
                     </div>
                     <button type="submit" className="inline-flex items-center justify-center gap-2.5 py-2.5 rounded-xl text-md font-medium cursor-pointer transition duration-400 w-full gradiant hover:-translate-y-1">
                         Create Account →
-                        </button>
-                    
+                    </button>
+
                 </form>
 
                 {/* <div class="divider">
                         <span>or sign up with</span>
                     </div> */}
-{/* 
+                {/* 
                 <div className="social-login">
                         <button className="social-btn" title="Sign up with Google">
                             <svg viewBox="0 0 24 24" fill="currentColor">
@@ -81,7 +81,7 @@ export const Register = () => {
                     </div> */}
 
                 <p className="text-sm text-muted py-5 text-center">
-                    Already have an account? <Link to="login" className="text-primary-light">Sign In</Link>
+                    Already have an account? <button onClick={() => navigate("/Login")} className="text-primary-light">Sign In</button>
                 </p>
             </GlassCard>
         </div>

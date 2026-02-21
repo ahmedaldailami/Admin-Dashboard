@@ -10,6 +10,7 @@ import { SecurityTab } from "./pages/settings/tabs/SecurityTab"
 import { NotificationsTab } from "./pages/settings/tabs/NotificationsTab"
 import { AppearanceTab } from "./pages/settings/tabs/AppearanceTab"
 import { BillingTab } from "./pages/settings/tabs/BillingTab"
+import { Login } from "./pages/Login.jsx"
 
 function App() {
 
@@ -43,7 +44,7 @@ function App() {
           </Route>
           
           <Route path="Register" element={<Register />} />
-          <Route path="Login" element={<Register />} />
+          <Route path="Login" element={<Login />} />
         </Routes>
       </section>
 
