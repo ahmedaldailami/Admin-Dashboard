@@ -45,6 +45,7 @@ export const ProfileTab = () => {
                             placeholder="Adnan"
                             id="lName"
                             type="text"
+                            extra="*:placeholder:!text-white"
                         />
                     </div>
                     <div className="form-group-settings">
@@ -54,6 +55,7 @@ export const ProfileTab = () => {
                             placeholder="admin@ahmedadnan.com"
                             id="email"
                             type="text"
+                            extra="*:placeholder:!text-white"
                         />
                     </div>
                     <div className="form-group-settings">
@@ -62,6 +64,7 @@ export const ProfileTab = () => {
                             placeholder="+967 (772) 554-203"
                             id="Phone"
                             type="tel"
+                            extra="*:placeholder:!text-white"
                         />
                     </div>
                 </div>

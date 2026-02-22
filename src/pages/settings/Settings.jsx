@@ -1,12 +1,11 @@
 import { Navbar } from "../../components/Navbar"
-
 import { GlassCard } from "../../components/GlassCard"
-import { ProfileTab } from "./tabs/ProfileTab";
-import { Link, Route, Routes, useOutlet } from "react-router-dom";
-import { BillingTab } from "./tabs/BillingTab";
+import { Link, useLocation, useOutlet } from "react-router-dom";
 
 export const Settings = () => {
     const outlet = useOutlet();
+    const lo = useLocation().pathname.slice(1);
+    console.log(lo);
 
     const navMenu = [
         {
@@ -62,7 +61,7 @@ export const Settings = () => {
         <>
             {/*  Top Navbar  */}
             <Navbar PageTitle="Settings" />
-            
+
             <section className="content-grid grid grid-cols-1 lg:grid-cols-[2fr_4fr] xl:grid-cols-[1fr_4fr] gap-6 mb-[30px]">
                 {/*           start     navMenu       */}
                 <GlassCard>
@@ -70,7 +69,7 @@ export const Settings = () => {
                         {navMenu.map((e) => {
                             return (
                                 <li key={e.title} className="nav-item mb-2" >
-                                    <Link to={e.link} className="nav-link flex items-center gap-3.5 px-5 py-3.5 rounded-xl text-md text-alt-text hover:item-hover active:item-hover">
+                                    <Link to={e.link} className={`nav-link flex items-center gap-3.5 px-5 py-3.5 rounded-xl text-md text-alt-text hover:item-hover active:item-hover  ${e.link ? " item-hover" : ""}`}>
                                         {e.icon}
                                         {e.title}
                                         {e.new ? (<span className="gradiant ml-auto text-white text-xs font-semibold px-2 py-1 rounded-2xl">New</span>) : (<></>)}

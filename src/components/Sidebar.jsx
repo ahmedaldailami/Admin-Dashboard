@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { Initials } from "./Initials";
 
 
 export const Sidebar = () => {
@@ -70,7 +71,8 @@ export const Sidebar = () => {
             <aside className={`sm:none lg:block w-70 p-6 glassy fixed left-0 top-0 h-full  z-50 transition-all duration-175  overflow-y-scroll " style={{ scrollbarWidth: "none" }} id="sidebar ${open ? "translate-x-0" : "-translate-x-96 lg:-translate-x-0"}`}>
                 {/*           start  sidebar header             */}
                 <div className="flex items-center gap-3 pb-7 mb-7 border-b">
-                    <div className="w-11 h-11 rounded-xl flex items-center justify-center font-extrabold text-xl" style={st}>P</div>
+                    < Initials content={"P"} size={"size-11"} />
+
                     <span className="text-2xl font-bold " style={logo}>PerfectDash</span>
                 </div>
                 {/*           end  sidebar header             */}
@@ -118,7 +120,8 @@ export const Sidebar = () => {
                 {/*  start Sidebar User Profile  */}
                 <div className="sidebar-footer pt-5 border-t" >
                     <div className="user-profile flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-colors duration-300 hover:item-hover">
-                        <div className="user-avatar w-10 h-10 rounded-xl flex items-center justify-center font-semibold text-lg bg-amber-600">M.P</div>
+                        {/* <div className="user-avatar w-10 h-10 rounded-xl flex items-center justify-center font-semibold text-lg bg-amber-600">M.P</div> */}
+                        < Initials content={"M.P"} size={"size-11 !text-sm"} />
                         <div className="user-info">
                             <div className="user-name font-medium text-sm">Mr.Perfect</div>
                             <div className="user-role text-xs text-muted">Administrator</div>

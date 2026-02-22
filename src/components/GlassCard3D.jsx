@@ -1,3 +1,5 @@
+import { Initials } from "./Initials";
+
 export const GlassCard3D = ({ stat }) => {
 
 
