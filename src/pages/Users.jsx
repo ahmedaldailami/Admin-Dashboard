@@ -1,8 +1,10 @@
 import { Activity } from "react"
 import { GlassCard3D } from "../components/GlassCard3D"
 import { Navbar } from "../components/Navbar"
+import { Initials } from "../components/Initials"
 
 export const Users = () => {
+
     const stats = [
         {
             title: "Total Users",
@@ -36,29 +38,6 @@ export const Users = () => {
                 <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
             </svg>),
         },
-    ]
-
-    const topPages = [
-        {
-            page: "/dashboard",
-            views: "45,234",
-        },
-        {
-            page: "/products",
-            views: "32,934",
-        },
-        {
-            page: "/pricing",
-            views: "45,234",
-        },
-        {
-            page: "/about",
-            views: "45,234",
-        },
-        {
-            page: "/contact",
-            views: "45,234",
-        }
     ]
 
 
@@ -95,6 +74,7 @@ export const Users = () => {
 
                 <div className="table-wrapper overflow-x-auto -mx-[10px] px-[10px]">
                     <table className="data-table w-full min-w-[700px] border-collapse">
+
                         <thead className="text-left text-[12px] uppercase tracking-wide text-muted border-b ">
                             <tr className="*:p-4">
                                 <th>User</th>
@@ -105,11 +85,13 @@ export const Users = () => {
                                 <th>Actions</th>
                             </tr>
                         </thead>
+
                         <tbody>
+
                             <tr className="transition hover:bg-hover *:p-4 text-sm text-alt-text text-left">
                                 <td>
                                     <div className="table-user flex items-center gap-3">
-                                        <div className="table-avatar size-[38px] rounded-[10px] flex items-center justify-center font-semibold text-[13px]" style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))" }}>JD</div>
+                                        < Initials content={"JD"} size={"size-10 text-[13px] font-semibold"} />
                                         <div className="table-user-info flex flex-col">
                                             <span className="table-user-name text-text font-medium">John Doe</span>
                                             <span className="table-user-email text-xs text-muted">john@example.com</span>
@@ -130,10 +112,11 @@ export const Users = () => {
                                     </span>
                                 </td>
                             </tr>
+
                             <tr className="transition hover:bg-hover *:p-4 text-sm text-alt-text text-left">
                                 <td>
                                     <div className="table-user flex items-center gap-3">
-                                        <div className="table-avatar size-[38px] rounded-[10px] flex items-center justify-center font-semibold text-[13px]" style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))" }}>JD</div>
+                                        < Initials content={"JD"} size={"size-10 text-[13px] font-semibold"} />
                                         <div className="table-user-info flex flex-col">
                                             <span className="table-user-name text-text font-medium">John Doe</span>
                                             <span className="table-user-email text-xs text-muted">john@example.com</span>
@@ -154,10 +137,11 @@ export const Users = () => {
                                     </span>
                                 </td>
                             </tr>
+
                             <tr className="transition hover:bg-hover *:p-4 text-sm text-alt-text text-left">
                                 <td>
                                     <div className="table-user flex items-center gap-3">
-                                        <div className="table-avatar size-[38px] rounded-[10px] flex items-center justify-center font-semibold text-[13px]" style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))" }}>JD</div>
+                                        < Initials content={"JD"} size={"size-10 text-[13px] font-semibold"} />
                                         <div className="table-user-info flex flex-col">
                                             <span className="table-user-name text-text font-medium">John Doe</span>
                                             <span className="table-user-email text-xs text-muted">john@example.com</span>

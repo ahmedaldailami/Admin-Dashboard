@@ -1,19 +1,18 @@
 import InputField from "../../../components/failds/InputField"
 import Switch from "../../../components/failds/switch"
+import { Initials } from "../../../components/Initials"
 import { SittingsRow } from "../../../components/SittingsRow"
 
 export const ProfileTab = () => {
 
-    const st = {
-        background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))",
-        boxShadow: "0 8px 32px rgba(5, 150, 105, 0.3)"
-    }
 
     return (
         <div className="settings-tab-content active" id="tab-profile">
             <div className="profile-header flex items-center gap-6 mb-8">
-                <div className="profile-avatar-large size-24 rounded-2xl flex items-center justify-center font-bold text-3xl relative" style={st}>
-                    MR.P
+                <div className="rounded-2xl relative">
+
+                    < Initials content={"MR.P"} size={"size-24 text-3xl font-bold"} />
+
                     <div className="profile-avatar-edit absolute -bottom-2 -right-2 size-8 glassy flex items-center justify-center cursor-pointer hover:bg-hover ">
                         <svg className="size-4 text-alt-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                             <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />

@@ -4,13 +4,12 @@ import { Navbar } from "../components/Navbar"
 import { Bar, BarChart, Line, LineChart, Pie, Cell, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 import { GlassCard } from "../components/GlassCard"
 import { ProgressBar } from "../components/ProgressBar"
+import { Initials } from "../components/Initials"
 
 export const Analytics = () => {
+
     const stats = [
         {
-
-
-
             title: "Page Views",
             value: "1,284,521",
             change: "+ 24.5 %",
@@ -43,6 +42,7 @@ export const Analytics = () => {
             </svg>),
         },
     ]
+
 
     const topPages = [
         {
@@ -107,6 +107,7 @@ export const Analytics = () => {
         { name: "Social Media", value: 30 },
         { name: "Direct Traffic", value: 20 },
     ];
+
     const COLORS = ["var(--color-primary)", "var(--color-primary-light)", "var(--color-background)"];
 
 
@@ -153,34 +154,6 @@ export const Analytics = () => {
                         </ResponsiveContainer>
                     </div>
 
-
-                    {/* 
-                    <div className="chart-wrapper overflow-x-auto -mx-[10px] px-[10px]">
-                        <div className="chart-containe relative flex h-[250px] min-w-[500px]">
-                            <div className="chart-y-axis flex flex-col justify-between py-5 pr-3 text-right font-mono text-[11px] text-muted">
-                                <span>$50K</span>
-                                <span>$40K</span>
-                                <span>$30K</span>
-                                <span>$20K</span>
-                                <span>$10</span>
-                                <span>$0</span>
-                            </div>
-                            <div className="chart-placeholder flex-1 flex items-end justify-between gap-2 py-5 border-l pl-3">
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-emerald" style={{ height: "120px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Jan</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-gold" style={{ height: "160px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Feb</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-coral" style={{ height: "90px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Mar</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-teal" style={{ height: "140px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Apr</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-amber" style={{ height: "180px" }}></div><span className="chart-label text-[11px] text-muted font-medium">May</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-emerald" style={{ height: "130px" }}></div><span className="chart-label text-[11px] text-muted font-mediuM>">Jun</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-gold" style={{ height: "170px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Jul</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-coral" style={{ height: "150px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Aug</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-teal" style={{ height: "190px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Sep</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-amber" style={{ height: "140px" }}></div><span className="chart-label text-[11px]  text-muted font-medium">Oct</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-emerald" style={{ height: "175px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Nov</span></div>
-                                <div className="flex flex-col items-center justify-end gap-2 flex-1 h-full"><div className="chart-bar bar-gold" style={{ height: "200px" }}></div><span className="chart-label text-[11px] text-muted font-medium">Dec</span></div>
-                            </div>
-                        </div>
-                    </div> */}
                 </div>
 
                 {/*       Top Pages    */}
@@ -196,7 +169,7 @@ export const Analytics = () => {
                         {topPages.map((e, key) => {
                             return (
                                 <div key={key} className="activity-item flex items-start gap-[14px] py-[14px] border-b border-glass-border">
-                                    <div className="activity-avatar  w-10 h-10 rounded-[10px] flex items-center justify-center font-semibold text-sm shrink-0 bg-amber-400 ">{++key}</div>
+                                    < Initials content={++key} size={"size-10 text-sm font-semibold"} />
                                     <div className="activity-content">
                                         <p className="activity-text text-sm text-text font-medium mb-1">{e.page}</p>
                                         <span className="activity-time text-xs text-muted">{e.views} views</span>

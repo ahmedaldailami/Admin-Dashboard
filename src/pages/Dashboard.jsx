@@ -109,6 +109,7 @@ export const Dashboard = () => {
         <>
             {/*  Top Navbar  */}
             <Navbar PageTitle="Dashboard Overview" />
+
             {/*     Stats Cards    */}
             <section className="stats-grid grid md:grid-cols-2 xl:grid-cols-4 gap-6 mb-7">
 
@@ -152,6 +153,7 @@ export const Dashboard = () => {
 
                 {/* <!-- Activity Feed --> */}
                 <div className="glass-card activity-card max-h-[380px] flex flex-col">
+
                     <div className="card-header">
                         <div>
                             <h2 className="card-title">Recent Activity</h2>
@@ -174,6 +176,7 @@ export const Dashboard = () => {
                         })}
 
                     </div>
+
                 </div>
             </section>
 
