@@ -6,6 +6,7 @@ import { PieChart, Pie, Cell } from "recharts";
 
 import { GlassCard } from "../components/GlassCard"
 import { ProgressBar } from "../components/ProgressBar";
+import { Initials } from "../components/Initials";
 
 export const Dashboard = () => {
     const stats = [
@@ -120,6 +121,7 @@ export const Dashboard = () => {
 
 
             <section className="content-grid grid grid-cols-1 xl:grid-cols-[2fr_1fr] gap-6 mb-[30px]">
+
                 {/* <!-- Chart Card --> */}
                 <div className="glass-card min-h-96">
                     <div className="card-header">
@@ -161,7 +163,8 @@ export const Dashboard = () => {
                         {recentActivity.map((e) => {
                             return (
                                 <div key={e.user} className="activity-item flex items-start gap-[14px] py-[14px] border-b border-glass-border">
-                                    <div className="activity-avatar  w-10 h-10 rounded-[10px] flex items-center justify-center font-semibold text-sm shrink-0 bg-amber-400 ">GH</div>
+                                    {/* <div className="activity-avatar  w-10 h-10 rounded-[10px] flex items-center justify-center font-semibold text-sm shrink-0 bg-amber-400 ">GH</div> */}
+                                    < Initials content={e.user.split(" ")[0][0] + e.user.split(" ")[1][0]} size={"size-10 text-sm"} />
                                     <div className="activity-content">
                                         <p className="activity-text text-sm text-alt-text mb-1"><strong className="text-text font-medium">{e.user}</strong> {e.Activity}</p>
                                         <span className="activity-time text-xs text-muted">{e.time}</span>
@@ -203,7 +206,8 @@ export const Dashboard = () => {
                             <tr className="transition hover:bg-hover *:p-4 text-sm text-alt-text text-left">
                                 <td>
                                     <div className="table-user flex items-center gap-3">
-                                        <div className="table-avatar size-[38px] rounded-[10px] flex items-center justify-center font-semibold text-[13px]" style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))" }}>JD</div>
+                                        {/* <div className="table-avatar size-[38px] rounded-[10px] flex items-center justify-center font-semibold text-[13px]" style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))" }}>JD</div> */}
+                                        < Initials content={"JD"} size={"size-9 text-[13px] font-semibold"} />
                                         <div className="table-user-info flex flex-col">
                                             <span className="table-user-name text-text font-medium">John Doe</span>
                                             <span className="table-user-email text-xs text-muted">john@example.com</span>
@@ -219,10 +223,11 @@ export const Dashboard = () => {
                                 </td>
                                 <td><span className="table-amount font-mono font-semibold text-text">$299.00</span></td>
                             </tr>
+
                             <tr className="transition hover:bg-hover *:p-4 text-sm text-alt-text text-left">
                                 <td>
                                     <div className="table-user flex items-center gap-3">
-                                        <div className="table-avatar size-[38px] rounded-[10px] flex items-center justify-center font-semibold text-[13px]" style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))" }}>JD</div>
+                                        < Initials content={"JD"} size={"size-9 text-[13px] font-semibold"} />
                                         <div className="table-user-info flex flex-col">
                                             <span className="table-user-name text-text font-medium">John Doe</span>
                                             <span className="table-user-email text-xs text-muted">john@example.com</span>
@@ -238,10 +243,11 @@ export const Dashboard = () => {
                                 </td>
                                 <td><span className="table-amount font-mono font-semibold text-text">$299.00</span></td>
                             </tr>
+
                             <tr className="transition hover:bg-hover *:p-4 text-sm text-alt-text text-left">
                                 <td>
                                     <div className="table-user flex items-center gap-3">
-                                        <div className="table-avatar size-[38px] rounded-[10px] flex items-center justify-center font-semibold text-[13px]" style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))" }}>JD</div>
+                                        < Initials content={"JD"} size={"size-9 text-[13px] font-semibold"} />
                                         <div className="table-user-info flex flex-col">
                                             <span className="table-user-name text-text font-medium">John Doe</span>
                                             <span className="table-user-email text-xs text-muted">john@example.com</span>
@@ -257,10 +263,11 @@ export const Dashboard = () => {
                                 </td>
                                 <td><span className="table-amount font-mono font-semibold text-text">$299.00</span></td>
                             </tr>
+
                             <tr className="transition hover:bg-hover *:p-4 text-sm text-alt-text text-left">
                                 <td>
                                     <div className="table-user flex items-center gap-3">
-                                        <div className="table-avatar size-[38px] rounded-[10px] flex items-center justify-center font-semibold text-[13px]" style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))" }}>JD</div>
+                                        < Initials content={"JD"} size={"size-9 text-[13px] font-semibold"} />
                                         <div className="table-user-info flex flex-col">
                                             <span className="table-user-name text-text font-medium">John Doe</span>
                                             <span className="table-user-email text-xs text-muted">john@example.com</span>
@@ -276,34 +283,7 @@ export const Dashboard = () => {
                                 </td>
                                 <td><span className="table-amount font-mono font-semibold text-text">$299.00</span></td>
                             </tr>
-                            {/* <tr>
-                                    <td><div className="table-user"><div className="table-avatar" style="background: linear-gradient(135deg, var(--gold), var(--amber));">AS</div><div className="table-user-info"><span className="table-user-name">Anna Smith</span><span className="table-user-email">anna@example.com</span></div></div></td>
-                                    <td>Enterprise License</td>
-                                    <td>Jan 14, 2025</td>
-                                    <td><span className="status-badge processing">Processing</span></td>
-                                    <td><span className="table-amount">$1,499.00</span></td>
-                                </tr>
-                                <tr>
-                                    <td><div className="table-user"><div className="table-avatar" style="background: linear-gradient(135deg, var(--success), var(--emerald));">MJ</div><div className="table-user-info"><span className="table-user-name">Mike Johnson</span><span className="table-user-email">mike@example.com</span></div></div></td>
-                                    <td>Team Bundle</td>
-                                    <td>Jan 13, 2025</td>
-                                    <td><span className="status-badge completed">Completed</span></td>
-                                    <td><span className="table-amount">$599.00</span></td>
-                                </tr>
-                                <tr>
-                                    <td><div className="table-user"><div className="table-avatar" style="background: linear-gradient(135deg, var(--coral), var(--gold));">EW</div><div className="table-user-info"><span className="table-user-name">Emily White</span><span className="table-user-email">emily@example.com</span></div></div></td>
-                                    <td>Starter Plan</td>
-                                    <td>Jan 12, 2025</td>
-                                    <td><span className="status-badge pending">Pending</span></td>
-                                    <td><span className="table-amount">$49.00</span></td>
-                                </tr>
-                                <tr>
-                                    <td><div className="table-user"><div className="table-avatar" style="background: linear-gradient(135deg, var(--emerald), var(--gold));">RB</div><div className="table-user-info"><span className="table-user-name">Robert Brown</span><span className="table-user-email">robert@example.com</span></div></div></td>
-                                    <td>Pro Annual</td>
-                                    <td>Jan 11, 2025</td>
-                                    <td><span className="status-badge completed">Completed</span></td>
-                                    <td><span className="table-amount">$199.00</span></td>
-                                </tr> */}
+
                         </tbody>
                     </table>
                 </div>
