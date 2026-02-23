@@ -1,10 +1,11 @@
 import { Navbar } from "../../components/Navbar"
 import { GlassCard } from "../../components/GlassCard"
 import { Link, useLocation, useOutlet } from "react-router-dom";
+import { PageWrapper } from "../../animations/PageWrapper";
 
 export const Settings = () => {
     const outlet = useOutlet();
-    const lo = useLocation().pathname.slice(1);
+    const lo = useLocation().pathname.split("/")[2];
     console.log(lo);
 
     const navMenu = [
@@ -69,7 +70,7 @@ export const Settings = () => {
                         {navMenu.map((e) => {
                             return (
                                 <li key={e.title} className="nav-item mb-2" >
-                                    <Link to={e.link} className={`nav-link flex items-center gap-3.5 px-5 py-3.5 rounded-xl text-md text-alt-text hover:item-hover active:item-hover  ${e.link ? " item-hover" : ""}`}>
+                                    <Link to={e.link} className={`nav-link flex items-center gap-3.5 px-5 py-3.5 rounded-xl text-md text-alt-text hover:item-hover active:item-hover  ${e.link === lo ? " item-hover" : ""}`}>
                                         {e.icon}
                                         {e.title}
                                         {e.new ? (<span className="gradiant ml-auto text-white text-xs font-semibold px-2 py-1 rounded-2xl">New</span>) : (<></>)}
@@ -84,7 +85,9 @@ export const Settings = () => {
 
 
                 <GlassCard>
+                    <PageWrapper>
                     {outlet}
+                    </PageWrapper>
                 </GlassCard>
             </section>
 
