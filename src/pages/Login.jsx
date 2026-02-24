@@ -2,9 +2,11 @@ import { useNavigate } from "react-router-dom"
 import InputField from "../components/failds/InputField"
 import { GlassCard } from "../components/GlassCard"
 import { ThemeToggle } from "../components/ThemeToggle";
+import { useState } from "react";
 
 export const Login = () => {
     const navigate = useNavigate();
+    const [user, setUser] = useState("");
     const st = {
         background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))",
         boxShadow: "0 8px 32px rgba(5, 150, 105, 0.3)"
@@ -12,7 +14,7 @@ export const Login = () => {
     return (
         <div className="w-full max-w-[440px] m-auto">
             <div className=" fixed top-7 right-7 z-50">
-            <ThemeToggle />
+                <ThemeToggle />
             </div>
             <GlassCard className="flex justify-center">
                 <div className="login-header text-center">
@@ -27,7 +29,9 @@ export const Login = () => {
                         placeholder="Enter Your Email"
                         id="Email"
                         type="email"
+                        handleChange={setUser}
                     />
+                    <>{user}</>
                     <InputField
                         label="Password"
                         placeholder="Create a Password"
