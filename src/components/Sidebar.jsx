@@ -73,7 +73,7 @@ export const Sidebar = () => {
                 <div className="flex items-center gap-3 pb-7 mb-7 border-b">
                     < Initials content={"P"} size={"size-11"} />
 
-                    <span className="text-2xl font-bold " style={logo}>PerfectDash</span>
+                    <span className="text-2xl font-bold" style={logo}>PerfectDash</span>
                 </div>
                 {/*           end  sidebar header             */}
 
@@ -133,11 +133,14 @@ export const Sidebar = () => {
                 </div >
                 {/*  end Sidebar User Profile  */}
             </aside >
+
+
             {/*  Mobile Menu Toggle */}
-            <button className="mobile-menu-toggle flex items-center justify-center fixed bottom-6 right-6 size-14 rounded-2xl cursor-pointer z-[100] bg-amber-600 lg:hidden " style={{ boxShadow: "0 8px 32px rgba(5, 150, 105, 0.3)" }} onClick={() => { setOpen((prev) => !prev) }}>
-                <svg className="size-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="18" x2="21" y2="18" />
-                </svg>
+            <button className="flex items-center justify-center fixed bottom-7 right-7  cursor-pointer z-[100]  lg:hidden " onClick={() => { setOpen((prev) => !prev) }}>
+                < Initials
+                    content={<svg className="size-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>} size={"size-15"} />
             </button >
         </>
     )

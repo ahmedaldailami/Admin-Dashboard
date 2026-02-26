@@ -39,7 +39,7 @@ export const GlassCard3D = ({ stat }) => {
                 <div className="stat-info">
                     <h3 className="text-sm font-medium text-alt-text mb-2 uppercase">{stat.title}</h3>
                     <div className="stat-value font-mono text-3xl font-bold mb-3 text-primary ">{stat.value}</div>
-                    <span className="stat-change inline-flex items-center gap-1 text-sm font-medium py-2.5 px-1 rounded-3xl ">
+                    <span className="stat-change inline-flex items-center gap-1 text-xs text-secondary-light font-medium bg-primary/30 px-2.5 py-1 rounded-3xl ">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" /></svg>
                         {stat.change}
                     </span>
