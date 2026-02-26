@@ -1,7 +1,6 @@
-import { Activity } from "react"
 import { GlassCard3D } from "../components/GlassCard3D"
 import { Navbar } from "../components/Navbar"
-import { Bar, BarChart, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
+import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 import { PieChart, Pie, Cell } from "recharts";
 
 import { GlassCard } from "../components/GlassCard"
@@ -131,7 +130,7 @@ export const Dashboard = () => {
                             <p className="card-subtitle">Monthly revenue overview</p>
                         </div>
                         <div className="card-actions flex gap-2">
-                            <button className="card-btn">Monthly</button>
+                            <button className="card-btn bg-hover border-primary-light text-text">Monthly</button>
                             <button className="card-btn">Weekly</button>
                             <button className="card-btn">Daily</button>
                         </div>

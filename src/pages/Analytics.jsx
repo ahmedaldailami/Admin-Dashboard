@@ -1,4 +1,4 @@
-import { Activity } from "react"
+import { Activity, useState } from "react"
 import { GlassCard3D } from "../components/GlassCard3D"
 import { Navbar } from "../components/Navbar"
 import { Bar, BarChart, Line, LineChart, Pie, Cell, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
@@ -7,6 +7,7 @@ import { ProgressBar } from "../components/ProgressBar"
 import { Initials } from "../components/Initials"
 
 export const Analytics = () => {
+    const [days, setDays] = useState(30);
 
     const stats = [
         {
@@ -68,7 +69,7 @@ export const Analytics = () => {
     ]
 
 
-    const data = [
+    const Traffic = [
         { day: 1, users: 40 },
         { day: 2, users: 30 },
         { day: 3, users: 45 },
@@ -100,6 +101,7 @@ export const Analytics = () => {
         { day: 29, users: 34 },
         { day: 30, users: 42 },
     ];
+    const TrafficData = Traffic.splice(0, days);
 
 
     const datax = [
@@ -135,9 +137,9 @@ export const Analytics = () => {
                             <p className="card-subtitle">Daily visitors and page views</p>
                         </div>
                         <div className="card-actions flex gap-2">
-                            <button className="card-btn">7 Days</button>
-                            <button className="card-btn">30 Days</button>
-                            <button className="card-btn">90 Days</button>
+                            <button className={`card-btn ${days === 7 && "bg-hover border-primary-light text-text"}`} onClick={() => setDays(7)}>7 Days</button>
+                            <button className={`card-btn ${days === 30 && "bg-hover border-primary-light text-text"}`} onClick={() => setDays(30)}>30 Days</button>
+                            <button className={`card-btn ${days === 90 && "bg-hover border-primary-light text-text"}`} onClick={() => setDays(90)}>90 Days</button>
                         </div>
                     </div>
 
@@ -145,7 +147,7 @@ export const Analytics = () => {
 
                     <div className="overflow-x-auto">
                         <ResponsiveContainer width="700" height={250}>
-                            <BarChart data={data}>
+                            <BarChart data={TrafficData}>
                                 <XAxis dataKey="day" tick={{ fontSize: 12 }} stroke="var(--color-muted)" />
                                 <YAxis tick={{ fontSize: 12 }} stroke="var(--color-muted)" />
                                 <Tooltip />
