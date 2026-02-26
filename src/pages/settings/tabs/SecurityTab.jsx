@@ -1,5 +1,5 @@
 import InputField from "../../../components/failds/InputField"
-import Switch from "../../../components/failds/switch"
+import Switch from "../../../components/failds/Switch"
 import { SittingsRow } from "../../../components/SittingsRow"
 
 export const SecurityTab = () => {

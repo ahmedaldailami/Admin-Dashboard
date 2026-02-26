@@ -1,4 +1,4 @@
-import Switch from "../../../components/failds/switch"
+import Switch from "../../../components/failds/Switch"
 import { SittingsRow } from "../../../components/SittingsRow"
 
 export const AppearanceTab = () => {
@@ -35,20 +35,20 @@ export const AppearanceTab = () => {
             <div className="mb-8">
                 <h3 className="settingsTitle">Display</h3>
                 <SittingsRow title={"Compact Mode"} desc={"Reduce spacing for more content"}>
-                    <Switch color="primary" />
+                    <Switch color="secondary" />
                 </SittingsRow>
 
                 <SittingsRow title={"Animations"} desc={"Enable smooth animations and transitions"}>
-                    <Switch color="primary" />
+                    <Switch color="secondary" />
                 </SittingsRow>
 
 
                 <SittingsRow title={"Blur Effects"} desc={"Enable glassmorphism blur effects"}>
-                    <Switch color="primary" />
+                    <Switch color="secondary" />
                 </SittingsRow>
 
                 <SittingsRow title={"Floating Orbs"} desc={"Show animated background orbs"}>
-                    <Switch color="primary" />
+                    <Switch color="secondary" />
                 </SittingsRow>
 
             </div>

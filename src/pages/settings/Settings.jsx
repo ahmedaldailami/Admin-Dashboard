@@ -6,7 +6,6 @@ import { PageWrapper } from "../../animations/PageWrapper";
 export const Settings = () => {
     const outlet = useOutlet();
     const lo = useLocation().pathname.split("/")[2];
-    console.log(lo);
 
     const navMenu = [
         {
@@ -66,7 +65,7 @@ export const Settings = () => {
             <section className="content-grid grid grid-cols-1 lg:grid-cols-[2fr_4fr] xl:grid-cols-[1fr_4fr] gap-6 mb-[30px]">
                 {/*           start     navMenu       */}
                 <GlassCard>
-                    <ul>
+                    <ul className="flex overflow-x-scroll md:overflow-hidden md:flex-col">
                         {navMenu.map((e) => {
                             return (
                                 <li key={e.title} className="nav-item mb-2" >
@@ -86,7 +85,7 @@ export const Settings = () => {
 
                 <GlassCard>
                     <PageWrapper>
-                    {outlet}
+                        {outlet}
                     </PageWrapper>
                 </GlassCard>
             </section>
