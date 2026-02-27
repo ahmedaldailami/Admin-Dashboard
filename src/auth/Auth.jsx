@@ -15,15 +15,20 @@ export const ContextProvider = ({ children }) => {
 
 
     const login = (user) => {
-        setAllUser([...allUser, user])
-        setIsValid(allUser.filter((e) => e.email === user.email))
+        const h = allUser.find((item) => item.email === user.email && item.pass === user.pass);
+        setIsValid(h)
     };
+
+    const register = (user) => {
+        setAllUser([...allUser, user])
+    };
+    
     const logout = () => {
         setAllUser(null);
     };
 
     return (
-        <AuthContext.Provider value={{ allUser, isValid, login, logout }}>
+        <AuthContext.Provider value={{ allUser, isValid, register, login, logout }}>
             {children}
         </AuthContext.Provider>
     );

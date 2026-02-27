@@ -8,12 +8,12 @@ import { useAuth } from "../auth/Auth";
 export const Login = () => {
     const auth = useAuth();
     const navigate = useNavigate();
-    const [userName, setUserName] = useState("");
-    const [userPass, setUserPass] = useState("");
+    const [userEmail, setUserEmail] = useState("A@gmail");
+    const [userPass, setUserPass] = useState("123");
 
     const handleLogin = (e) => {
         e.preventDefault();
-        auth.login({ name: userName, pass: userPass });
+        auth.login({ email: userEmail, pass: userPass });
         navigate("/", { replace: true })
     }
     const st = {
@@ -38,7 +38,8 @@ export const Login = () => {
                         placeholder="Enter Your Email"
                         id="Email"
                         type="email"
-                        handleChange={setUserName}
+                        handleChange={setUserEmail}
+                        value={userEmail}
                     />
                     <InputField
                         label="Password"
@@ -46,10 +47,11 @@ export const Login = () => {
                         id="password"
                         type="password"
                         handleChange={setUserPass}
+                        value="123"
                     />
                     <div className="flex justify-between items-center">
                         <div>
-                            <input className="size-4 m-2" type="checkbox" required />
+                            <input className="size-4 m-2" type="checkbox"  />
                             <span className="text-sm text-muted">  Remember Me </span>
                         </div>
                         <a href="#" className="text-sm text-primary-light">Forgot Password?</a>

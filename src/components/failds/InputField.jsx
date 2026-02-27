@@ -1,6 +1,6 @@
 
 function InputField(props) {
-  const { label, id, extra, type, placeholder, variant, state, disabled, handleChange } =
+  const { label,value, id, extra, type, placeholder, variant, state, disabled, handleChange } =
     props;
   return (
     <div className={`${extra}`}>
@@ -13,6 +13,7 @@ function InputField(props) {
       </label>
       <input
         onChange={(e) => handleChange(e.target.value)}
+        value={value}
         disabled={disabled}
         type={type}
         id={id}

@@ -2,9 +2,22 @@ import { useNavigate } from "react-router-dom"
 import InputField from "../components/failds/InputField"
 import { GlassCard } from "../components/GlassCard"
 import { ThemeToggle } from "../components/ThemeToggle";
+import { useAuth } from "../auth/Auth";
+import { useState } from "react";
 
 export const Register = () => {
+    const auth = useAuth();
     const navigate = useNavigate();
+
+    const [userName, setUserName] = useState("");
+    const [userEmail, setUserEmail] = useState("");
+    const [userPass, setUserPass] = useState("");
+
+    const handleRegister = (e) => {
+        e.preventDefault();
+        auth.register({ name: userName, email: userEmail, pass: userPass });
+        navigate("/", { replace: true })
+    }
     const st = {
         background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))",
         boxShadow: "0 8px 32px rgba(5, 150, 105, 0.3)"
@@ -23,30 +36,34 @@ export const Register = () => {
                     <p className="login-subtitle text-sm text-muted">Start your journey with PerfectDash</p>
                 </div>
 
-                <form data-validate data-redirect="index.html" className="flex flex-col gap-4 my-8 p-3">
+                <form onSubmit={handleRegister} className="flex flex-col gap-4 my-8 p-3">
                     <InputField
                         label="Full Name"
                         placeholder="Enter Your Full Name"
                         id="FullName"
                         type="text"
+                        handleChange={setUserName}
                     />
                     <InputField
                         label="Email Address"
                         placeholder="Enter Your Email"
                         id="Email"
                         type="email"
+                        handleChange={setUserEmail}
                     />
                     <InputField
                         label="Password"
                         placeholder="Create a Password"
                         id="password"
                         type="password"
+                        handleChange={setUserPass}
                     />
                     <InputField
                         label="Confirm Password"
                         placeholder="Confirm Your Password"
                         id="Cpaassword"
                         type="password"
+                        handleChange={setUserPass}
                     />
                     <div>
 
