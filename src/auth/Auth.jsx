@@ -3,10 +3,10 @@ import { createContext, useContext, useState } from "react";
 export const AuthContext = createContext(null);
 
 export const ContextProvider = ({ children }) => {
-    const [user, setUser] = useState("Ahmed");
+    const [user, setUser] = useState(null);
     const login = (user) => {
         setUser(user);
-    };
+    }; 
     const logout = () => {
         setUser(null);
     };

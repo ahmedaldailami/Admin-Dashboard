@@ -29,6 +29,7 @@ import { BillingTab } from "./pages/settings/tabs/BillingTab.jsx";
 import { Register } from "./pages/Register.jsx";
 import { Login } from "./pages/Login.jsx";
 import { RequireAuth } from "./auth/RequireAuth.jsx";
+import { ContextProvider } from "./auth/Auth.jsx";
 
 function App() {
 
@@ -47,33 +48,42 @@ function App() {
       {loc !== "Login" && loc !== "Register" && <Sidebar />}
 
       <section className={`${loc !== "Login" && loc !== "Register" && "lg:ml-70"} p-2 md:p-7 min-h-dvh `}>
-        <AnimatePresence mode="wait">
-          {/* <Suspense fallback={<div>Loading . . .</div>}> */}
-          <Routes location={location} key={location.pathname}>
-            <Route path="*"
-              element={
-                <RequireAuth>
+        <ContextProvider>
+
+          <AnimatePresence mode="wait">
+            {/* <Suspense fallback={<div>Loading . . .</div>}> */}
+            <Routes location={location} key={location.pathname}>
+              <Route path="*"
+                element={
                   <PageWrapper>
                     <Dashboard />
-                  </PageWrapper>
-                </RequireAuth>} />
-            <Route path="/Analytics" element={<PageWrapper><Analytics /></PageWrapper>} />
-            <Route path="Users" element={<PageWrapper><Users /></PageWrapper>} />
+                  </PageWrapper>} />
+                  
+              <Route path="/Analytics"
+                element={
+                  <RequireAuth>
+                    <PageWrapper><Analytics /></PageWrapper>
+                  </RequireAuth>} />
+              {/* <Route path="/Analytics" element={<PageWrapper><Analytics /></PageWrapper>} /> */}
+              <Route path="Users" element={<PageWrapper><Users /></PageWrapper>} />
 
-            <Route path="/Settings" element={<Settings />}>
-              <Route index element={<ProfileTab />} />
-              <Route path="*" element={<ProfileTab />} />
-              <Route path="Security" element={<SecurityTab />} />
-              <Route path="Notifications" element={<NotificationsTab />} />
-              <Route path="Appearance" element={<AppearanceTab />} />
-              <Route path="Billing" element={<BillingTab />} />
-            </Route>
+              <Route path="/Settings" element={<Settings />}>
+                <Route index element={<ProfileTab />} />
+                <Route path="*" element={<ProfileTab />} />
+                <Route path="Security" element={<SecurityTab />} />
+                <Route path="Notifications" element={<NotificationsTab />} />
+                <Route path="Appearance" element={<AppearanceTab />} />
+                <Route path="Billing" element={<BillingTab />} />
+              </Route>
 
-            <Route path="Register" element={<PageWrapper><Register /></PageWrapper>} />
-            <Route path="Login" element={<PageWrapper><Login /></PageWrapper>} />
-          </Routes>
-          {/* </Suspense> */}
-        </AnimatePresence>
+              <Route path="Register" element={<PageWrapper><Register /></PageWrapper>} />
+              <Route path="Login" element={<PageWrapper><Login /></PageWrapper>} />
+            </Routes>
+            {/* </Suspense> */}
+          </AnimatePresence>
+
+        </ContextProvider>
+
       </section>
 
     </div>

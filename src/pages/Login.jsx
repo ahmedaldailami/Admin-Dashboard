@@ -3,10 +3,16 @@ import InputField from "../components/failds/InputField"
 import { GlassCard } from "../components/GlassCard"
 import { ThemeToggle } from "../components/ThemeToggle";
 import { useState } from "react";
+import { useAuth } from "../auth/Auth";
 
 export const Login = () => {
+    const auth = useAuth();
     const navigate = useNavigate();
     const [user, setUser] = useState("");
+
+    const handleLogin = () => {
+        auth.login(user);
+    }
     const st = {
         background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))",
         boxShadow: "0 8px 32px rgba(5, 150, 105, 0.3)"
