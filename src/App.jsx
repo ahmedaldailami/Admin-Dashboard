@@ -53,21 +53,25 @@ function App() {
           <AnimatePresence mode="wait">
             {/* <Suspense fallback={<div>Loading . . .</div>}> */}
             <Routes location={location} key={location.pathname}>
+
               <Route path="*"
                 element={
-                  <PageWrapper>
-                    <Dashboard />
-                  </PageWrapper>} />
-                  
+                  <RequireAuth>
+                    <PageWrapper><Dashboard /></PageWrapper>
+                  </RequireAuth>} />
+
               <Route path="/Analytics"
                 element={
                   <RequireAuth>
                     <PageWrapper><Analytics /></PageWrapper>
                   </RequireAuth>} />
-              {/* <Route path="/Analytics" element={<PageWrapper><Analytics /></PageWrapper>} /> */}
-              <Route path="Users" element={<PageWrapper><Users /></PageWrapper>} />
 
-              <Route path="/Settings" element={<Settings />}>
+              <Route path="Users" element={
+                <RequireAuth>
+                  <PageWrapper><Users /></PageWrapper>
+                </RequireAuth>} />
+
+              <Route path="/Settings" element={<RequireAuth><Settings /></RequireAuth>}>
                 <Route index element={<ProfileTab />} />
                 <Route path="*" element={<ProfileTab />} />
                 <Route path="Security" element={<SecurityTab />} />
@@ -77,7 +81,9 @@ function App() {
               </Route>
 
               <Route path="Register" element={<PageWrapper><Register /></PageWrapper>} />
+
               <Route path="Login" element={<PageWrapper><Login /></PageWrapper>} />
+
             </Routes>
             {/* </Suspense> */}
           </AnimatePresence>

@@ -3,9 +3,9 @@ import { useAuth } from "./Auth";
 
 export const RequireAuth = ({ children }) => {
     const auth = useAuth();
-    console.log(auth.user);
+    console.log(auth);
     
-    if (!auth.user) {
+    if (!auth.isValid) {
         return <Navigate to={"/Login"} />
     }
     return children;

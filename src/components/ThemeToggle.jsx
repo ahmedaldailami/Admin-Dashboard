@@ -11,7 +11,6 @@ export const ThemeToggle = () => {
         } else {
             setIsDarkMode(false)
             localStorage.setItem("theme", "light");
-
         }
     }, []);
 

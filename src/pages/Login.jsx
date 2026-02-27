@@ -8,10 +8,13 @@ import { useAuth } from "../auth/Auth";
 export const Login = () => {
     const auth = useAuth();
     const navigate = useNavigate();
-    const [user, setUser] = useState("");
+    const [userName, setUserName] = useState("");
+    const [userPass, setUserPass] = useState("");
 
-    const handleLogin = () => {
-        auth.login(user);
+    const handleLogin = (e) => {
+        e.preventDefault();
+        auth.login({ name: userName, pass: userPass });
+        navigate("/", { replace: true })
     }
     const st = {
         background: "linear-gradient(135deg, var(--color-primary), var(--color-secondary))",
@@ -29,20 +32,20 @@ export const Login = () => {
                     <p className="login-subtitle text-sm text-muted">Sign in to continue to PerfectDash</p>
                 </div>
 
-                <form data-validate data-redirect="index.html" className="flex flex-col gap-4 my-8 p-3">
+                <form onSubmit={handleLogin} className="flex flex-col gap-4 my-8 p-3">
                     <InputField
                         label="Email Address"
                         placeholder="Enter Your Email"
                         id="Email"
                         type="email"
-                        handleChange={setUser}
+                        handleChange={setUserName}
                     />
-                    <>{user}</>
                     <InputField
                         label="Password"
                         placeholder="Create a Password"
                         id="password"
                         type="password"
+                        handleChange={setUserPass}
                     />
                     <div className="flex justify-between items-center">
                         <div>
@@ -53,7 +56,7 @@ export const Login = () => {
                     </div>
 
 
-                    <button onClick={() => navigate("/")} type="submit" className="inline-flex items-center justify-center gap-2.5 py-2.5 rounded-xl text-md font-medium cursor-pointer transition duration-400 w-full gradiant hover:-translate-y-1">
+                    <button className="inline-flex items-center justify-center gap-2.5 py-2.5 rounded-xl text-md font-medium cursor-pointer transition duration-400 w-full gradiant hover:-translate-y-1">
                         Sign In  →
                     </button>
 
